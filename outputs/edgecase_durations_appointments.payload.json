@@ -1,0 +1,20 @@
+{
+  "appointment_categories": [
+    {
+      "external_code": "DUR_STD",
+      "name": "Große Untersuchung",
+      "duration_minutes": 150,
+      "color": "#336699",
+      "online_bookable": true,
+      "note": "Umfassende Diagnostik"
+    },
+    {
+      "external_code": "DUR_HALF_H",
+      "name": "Ernährungsberatung",
+      "duration_minutes": 90,
+      "color": "#FFFF00",
+      "online_bookable": true,
+      "note": "Mit Protokoll"
+    }
+  ]
+}

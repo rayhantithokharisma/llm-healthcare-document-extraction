@@ -1,0 +1,46 @@
+{
+  "patients": [
+    {
+      "first_name": "Lukas",
+      "last_name": "Schmidt",
+      "email": "lukas.schmidt@berlin-online.de",
+      "phone": "+49 30 1234567",
+      "gender": "male",
+      "birthday": "12.04.1988",
+      "country_code": "de",
+      "address_1": "Kastanienallee",
+      "address_2": "42",
+      "city": "Berlin",
+      "postal_code": "10435",
+      "main_physician": "Dr. med. Julia Hartmann"
+    },
+    {
+      "first_name": "Julia",
+      "last_name": "Fischer",
+      "email": "julia.fischer93@gmx.de",
+      "phone": "+49 221 998877",
+      "gender": "female",
+      "birthday": "28.09.1993",
+      "country_code": "de",
+      "address_1": "Hauptstr.",
+      "address_2": "15a",
+      "city": "Köln",
+      "postal_code": "50667",
+      "main_physician": "Prof. Dr. med. Sabine Wolf"
+    },
+    {
+      "first_name": "Helena",
+      "last_name": "Weber",
+      "email": "h.weber65@web.de",
+      "phone": "+49 89 776655",
+      "gender": "female",
+      "birthday": "01.03.1965",
+      "country_code": "de",
+      "address_1": "Schillerplatz",
+      "address_2": "3",
+      "city": "München",
+      "postal_code": "80336",
+      "main_physician": "Miriam Fuchs"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "file_name": "edgecase_durations_appointments.csv",
+  "detected_entity": "appointment_categories",
+  "total_input_rows": 5,
+  "valid_records_count": 2,
+  "review_queue_count": 3,
+  "error_count": 0,
+  "unmapped_columns": [
+    "Bemerkung"
+  ],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 3,
+      "raw_data": {
+        "Kuerzel": "DUR_RANGE",
+        "Bezeichnung": "Akutsprechstunde Flexibel",
+        "Dauer_Angabe": "10-20 min",
+        "Farbe": "rot",
+        "Online_Buchung": "nein",
+        "Bemerkung": "Je nach Andrang"
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is given as a range ('10-20 min') and cannot be mapped to a single integer without ambiguity",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 4,
+      "raw_data": {
+        "Kuerzel": "DUR_MIN_ERR",
+        "Bezeichnung": "Kurzer Blick / Rezeptabholung",
+        "Dauer_Angabe": "2 min",
+        "Farbe": "grau",
+        "Online_Buchung": "ja",
+        "Bemerkung": "Nur am Tresen"
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is less than 5 minutes (2 min) and cannot be mapped to a valid duration range (5 to 480 minutes).",
+      "attempted_repairs": [
+        "Attempt 1 errors: Field 'duration_minutes': Input should be greater than or equal to 5"
+      ]
+    },
+    {
+      "row_index": 5,
+      "raw_data": {
+        "Kuerzel": "DUR_MAX_ERR",
+        "Bezeichnung": "Ganztages-Schulung Diabetologie",
+        "Dauer_Angabe": "9 Stunden",
+        "Farbe": "blau",
+        "Online_Buchung": "nein",
+        "Bemerkung": "Tagesseminar"
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration exceeds maximum allowed value of 480 minutes (9 Stunden = 540 minutes)",
+      "attempted_repairs": [
+        "Attempt 1 errors: Field 'duration_minutes': Input should be less than or equal to 480"
+      ]
+    }
+  ]
+}

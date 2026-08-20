@@ -1,0 +1,36 @@
+{
+  "appointment_categories": [
+    {
+      "external_code": "INIT_ENG",
+      "name": "Initial Patient Consultation",
+      "duration_minutes": 45,
+      "color": "#000080",
+      "online_bookable": true,
+      "note": "English speaking clinician required"
+    },
+    {
+      "external_code": "CTRL_FR",
+      "name": "Consultation de Contrôle",
+      "duration_minutes": 20,
+      "color": "#FF0000",
+      "online_bookable": true,
+      "note": "Patient francophone"
+    },
+    {
+      "external_code": "SURG_INT",
+      "name": "Minor Ambulatory Surgery",
+      "duration_minutes": 75,
+      "color": "#4A90E2",
+      "online_bookable": false,
+      "note": "Sterile room prep needed"
+    },
+    {
+      "external_code": "TEL_ENG",
+      "name": "Telemedicine Video Call",
+      "duration_minutes": 15,
+      "color": "#008000",
+      "online_bookable": true,
+      "note": "Via Zoom or ClinicOS Telehealth"
+    }
+  ]
+}

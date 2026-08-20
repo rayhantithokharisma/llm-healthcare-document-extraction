@@ -1,0 +1,28 @@
+{
+  "file_name": "messy_patients.xlsx",
+  "detected_entity": "patients",
+  "total_input_rows": 4,
+  "valid_records_count": 3,
+  "review_queue_count": 1,
+  "error_count": 0,
+  "unmapped_columns": [],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 6,
+      "raw_data": {
+        "Patientenname": "Max Mustermann",
+        "Geb-Datum": "05.10.1972",
+        "Geschlecht": "Herr",
+        "Strasse_Hausnr": "Goethestr. 7",
+        "PLZ_Ort": "60313 Frankfurt",
+        "eMail": "",
+        "Telefon": "069 554433",
+        "Hausarzt": "Dr. Berger"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email",
+      "attempted_repairs": []
+    }
+  ]
+}

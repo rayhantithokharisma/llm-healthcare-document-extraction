@@ -1,0 +1,13 @@
+PatNr;Anrede;Vorname;Name;Geb-Datum;Strasse;PLZ;Ort;Telefon 1;Telefon 2;eMail;Kasse/Privat;Behandler;Bemerkung
+10234;Frau;Ursula;Müller-Lüdenscheidt;12.03.1948;Höhenweg 12;10115;Berlin;030/44 55 667;;u.mueller48@web.de;AOK Nordost;Dr. Hartmann;Diabetikerin Typ 2
+10235;Herr;Hans-Jürgen;Schäfer;03/07/1962;Bahnhofstr. 3a;80331 München;;+49 171 2345678;hj.schaefer@gmx.de;privat;Hartmann;
+10236;Frau;;Schmidt, Anna;24.11.1990;Gartenweg 8;50667;Köln;0221-987654;0177 5554433;anna.schmidt90@gmail.com;TK;Prof. Wolf;
+10237;Herr;Karl;Weiß;31.02.1955;Lindenallee 44;20095;Hamburg;040 334455;;;Barmer GEK;Dr. med. T. Berger;Geb-Datum prüfen!
+10238;Divers;Alex;Brandt;07.09.1988;Am Markt 2;  04109;Leipzig ;0341/22 33 44;;alex.brandt@posteo.de;selbstzahler;Dr. Meier;
+10239;Frau;Renate;Groß;15.01.1941;Kirchplatz 1;70173;Stuttgart;0711 998877;;keine;AOK Baden-Württemberg;Fuchs;schwerhörig, laut sprechen
+10234;Frau;Ursula;Müller-Lüdenscheidt;12.03.1948;Höhenweg 12;10115;Berlin;030/44 55 667;;u.mueller48@web.de;AOK Nordost;Dr. Hartmann;Diabetikerin Typ 2
+10240;Herr;Jörg;;09.06.1975;Feldstr. 17;28195;Bremen;;0160 1112223;joerg75@t-online.de;?;;Nachname fehlt im Altsystem
+10241;Fr.;Marie-Luise;von Hohenberg;28.02.2001;Schloßgasse 5;01067;Dresden;0351 445566;;ml.hohenberg@web.de;DAK;Wolf;
+10242;Herr;Ahmet;Yilmaz;5.4.83;Hauptstraße 120;60311;Frankfurt a.M.;069/775533;+49 152 33445566;a.yilmaz@gmx.net;AOK Hessen;Dr. Berger;
+;;;;;;;;;;;;;
+10243;Frau;Petra;Krüger;17.10.1969;Mühlenweg 9;24103;Kiel;0431-56789;;petra.krueger@kielnet.de;privat (Beihilfe);Hartmann;Rechnung an Dienstherrn

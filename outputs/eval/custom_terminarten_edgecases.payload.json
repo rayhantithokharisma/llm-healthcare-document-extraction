@@ -1,0 +1,36 @@
+{
+  "appointment_categories": [
+    {
+      "external_code": "AKUT",
+      "name": "Akutbehandlung",
+      "duration_minutes": 15,
+      "color": "#FF5733",
+      "online_bookable": true,
+      "note": "Tagestermine"
+    },
+    {
+      "external_code": "CHECK",
+      "name": "Gesundheits-Check 35+",
+      "duration_minutes": 60,
+      "color": "#0000FF",
+      "online_bookable": true,
+      "note": "Nüchtern kommen"
+    },
+    {
+      "external_code": "OP",
+      "name": "Kleiner Eingriff",
+      "duration_minutes": 45,
+      "color": "#008000",
+      "online_bookable": false,
+      "note": "Nur nach Rücksprache"
+    },
+    {
+      "external_code": "TEL",
+      "name": "Telefontermin",
+      "duration_minutes": 10,
+      "color": "#FFFF00",
+      "online_bookable": true,
+      "note": "Rückruf durch Arzt"
+    }
+  ]
+}

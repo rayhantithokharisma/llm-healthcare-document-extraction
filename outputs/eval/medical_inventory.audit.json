@@ -1,0 +1,80 @@
+{
+  "file_name": "medical_inventory.xlsx",
+  "detected_entity": "unknown",
+  "total_input_rows": 4,
+  "valid_records_count": 0,
+  "review_queue_count": 4,
+  "error_count": 0,
+  "unmapped_columns": [
+    "Item_SKU",
+    "Product_Description",
+    "Manufacturer",
+    "Unit_Price_EUR",
+    "Stock_Quantity",
+    "Reorder_Level",
+    "Storage_Location"
+  ],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 2,
+      "raw_data": {
+        "Item_SKU": "MED-1001",
+        "Product_Description": "Sterile Disposable Syringes 5ml (Pack of 100)",
+        "Manufacturer": "B. Braun",
+        "Unit_Price_EUR": "14.99",
+        "Stock_Quantity": "250",
+        "Reorder_Level": "50",
+        "Storage_Location": "Warehouse A, Shelf 3"
+      },
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 3,
+      "raw_data": {
+        "Item_SKU": "MED-1002",
+        "Product_Description": "Nitrile Examination Gloves Size M (Box of 200)",
+        "Manufacturer": "Hartmann Healthcare",
+        "Unit_Price_EUR": "18.5",
+        "Stock_Quantity": "120",
+        "Reorder_Level": "30",
+        "Storage_Location": "Warehouse A, Shelf 4"
+      },
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 4,
+      "raw_data": {
+        "Item_SKU": "MED-1003",
+        "Product_Description": "Digital Infrared Ear Thermometer",
+        "Manufacturer": "Omron",
+        "Unit_Price_EUR": "49",
+        "Stock_Quantity": "15",
+        "Reorder_Level": "5",
+        "Storage_Location": "Room 102"
+      },
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 5,
+      "raw_data": {
+        "Item_SKU": "MED-1004",
+        "Product_Description": "Adult Blood Pressure Cuff Standard",
+        "Manufacturer": "Welch Allyn",
+        "Unit_Price_EUR": "35.2",
+        "Stock_Quantity": "28",
+        "Reorder_Level": "10",
+        "Storage_Location": "Room 104"
+      },
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.",
+      "attempted_repairs": []
+    }
+  ]
+}

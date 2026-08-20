@@ -1,0 +1,125 @@
+{
+  "file_name": "beispiel_patientenstamm.csv",
+  "detected_entity": "patients",
+  "total_input_rows": 11,
+  "valid_records_count": 6,
+  "review_queue_count": 5,
+  "error_count": 0,
+  "unmapped_columns": [
+    "PatNr",
+    "Bemerkung"
+  ],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 5,
+      "raw_data": {
+        "PatNr": "10237",
+        "Anrede": "Herr",
+        "Vorname": "Karl",
+        "Name": "Weiß",
+        "Geb-Datum": "31.02.1955",
+        "Strasse": "Lindenallee 44",
+        "PLZ": "20095",
+        "Ort": "Hamburg",
+        "Telefon 1": "040 334455",
+        "Telefon 2": "",
+        "eMail": "",
+        "Kasse/Privat": "Barmer GEK",
+        "Behandler": "Dr. med. T. Berger",
+        "Bemerkung": "Geb-Datum prüfen!"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 6,
+      "raw_data": {
+        "PatNr": "10238",
+        "Anrede": "Divers",
+        "Vorname": "Alex",
+        "Name": "Brandt",
+        "Geb-Datum": "07.09.1988",
+        "Strasse": "Am Markt 2",
+        "PLZ": "04109",
+        "Ort": "Leipzig",
+        "Telefon 1": "0341/22 33 44",
+        "Telefon 2": "",
+        "eMail": "alex.brandt@posteo.de",
+        "Kasse/Privat": "selbstzahler",
+        "Behandler": "Dr. Meier",
+        "Bemerkung": ""
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: gender, main_physician (doctor)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 7,
+      "raw_data": {
+        "PatNr": "10239",
+        "Anrede": "Frau",
+        "Vorname": "Renate",
+        "Name": "Groß",
+        "Geb-Datum": "15.01.1941",
+        "Strasse": "Kirchplatz 1",
+        "PLZ": "70173",
+        "Ort": "Stuttgart",
+        "Telefon 1": "0711 998877",
+        "Telefon 2": "",
+        "eMail": "keine",
+        "Kasse/Privat": "AOK Baden-Württemberg",
+        "Behandler": "Fuchs",
+        "Bemerkung": "schwerhörig, laut sprechen"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 8,
+      "raw_data": {
+        "PatNr": "10234",
+        "Anrede": "Frau",
+        "Vorname": "Ursula",
+        "Name": "Müller-Lüdenscheidt",
+        "Geb-Datum": "12.03.1948",
+        "Strasse": "Höhenweg 12",
+        "PLZ": "10115",
+        "Ort": "Berlin",
+        "Telefon 1": "030/44 55 667",
+        "Telefon 2": "",
+        "eMail": "u.mueller48@web.de",
+        "Kasse/Privat": "AOK Nordost",
+        "Behandler": "Dr. Hartmann",
+        "Bemerkung": "Diabetikerin Typ 2"
+      },
+      "category": "DUPLICATE_KEY",
+      "reason": "Duplicate email address 'u.mueller48@web.de' already exists in this payload (Rule 2 violation)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 9,
+      "raw_data": {
+        "PatNr": "10240",
+        "Anrede": "Herr",
+        "Vorname": "Jörg",
+        "Name": "",
+        "Geb-Datum": "09.06.1975",
+        "Strasse": "Feldstr. 17",
+        "PLZ": "28195",
+        "Ort": "Bremen",
+        "Telefon 1": "",
+        "Telefon 2": "0160 1112223",
+        "eMail": "joerg75@t-online.de",
+        "Kasse/Privat": "?",
+        "Behandler": "",
+        "Bemerkung": "Nachname fehlt im Altsystem"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: last_name, main_physician (doctor)",
+      "attempted_repairs": []
+    }
+  ]
+}

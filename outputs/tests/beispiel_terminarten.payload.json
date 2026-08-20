@@ -1,0 +1,41 @@
+{
+  "appointment_categories": [
+    {
+      "external_code": "ES",
+      "name": "Erstgespräch / Neupatient",
+      "duration_minutes": 45,
+      "color": "#4A90D9",
+      "online_bookable": true
+    },
+    {
+      "external_code": "KU",
+      "name": "Kontrolluntersuchung",
+      "duration_minutes": 15,
+      "color": "#008000",
+      "online_bookable": true
+    },
+    {
+      "external_code": "IMPF",
+      "name": "Impfung",
+      "duration_minutes": 10,
+      "color": "#FFFF00",
+      "online_bookable": false,
+      "note": "auch ohne Termin"
+    },
+    {
+      "external_code": "VU",
+      "name": "Vorsorge (Check-up 35)",
+      "duration_minutes": 60,
+      "color": "#7ED321",
+      "online_bookable": true,
+      "note": "nur vormittags"
+    },
+    {
+      "external_code": "LAB",
+      "name": "Blutabnahme / Labor",
+      "duration_minutes": 10,
+      "online_bookable": true,
+      "note": "nüchtern erscheinen"
+    }
+  ]
+}

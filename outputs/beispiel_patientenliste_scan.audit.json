@@ -1,0 +1,105 @@
+{
+  "file_name": "beispiel_patientenliste_scan.jpg",
+  "detected_entity": "patients",
+  "total_input_rows": 7,
+  "valid_records_count": 0,
+  "review_queue_count": 7,
+  "error_count": 0,
+  "unmapped_columns": [
+    "Nr."
+  ],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 2,
+      "raw_data": {
+        "Nr.": "031",
+        "Name, Vorname": "Bergmann, Ilse",
+        "geb.": "02.05.1939",
+        "Telefon": "030 786 5544",
+        "Versichert bei": "AOK"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 3,
+      "raw_data": {
+        "Nr.": "032",
+        "Name, Vorname": "Öztürk, Emre",
+        "geb.": "19.8.1994",
+        "Telefon": "0176/44556677",
+        "Versichert bei": "TK"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 4,
+      "raw_data": {
+        "Nr.": "033",
+        "Name, Vorname": "Lindemann, Fr. Dr. Karin",
+        "geb.": "07.11.1958",
+        "Telefon": "-",
+        "Versichert bei": "Privat (Allianz)"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 5,
+      "raw_data": {
+        "Nr.": "034",
+        "Name, Vorname": "de Vries, Willem",
+        "geb.": "30.01.1971",
+        "Telefon": "+31 6 1234 5678",
+        "Versichert bei": "?"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 6,
+      "raw_data": {
+        "Nr.": "035",
+        "Name, Vorname": "Häusler, Rosemarie",
+        "geb.": "24.12.4?",
+        "Telefon": "siehe Karteikarte",
+        "Versichert bei": "Barmer"
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 7,
+      "raw_data": {
+        "Nr.": "036",
+        "Name, Vorname": "Kowalski, Piotr u. Magda",
+        "geb.": "-",
+        "Telefon": "0157 998 776 65",
+        "Versichert bei": "AOK / DAK"
+      },
+      "category": "MULTI_PERSON_RECORD",
+      "reason": "Row describes multiple persons (Rule 7: one row, one record)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 8,
+      "raw_data": {
+        "Nr.": "037",
+        "Name, Vorname": "Neumann-Petersen, Kai",
+        "geb.": "11.03.2019 (Kind)",
+        "Telefon": "Mutter: 0163 2211889",
+        "Versichert bei": "familienvers."
+      },
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
+      "attempted_repairs": []
+    }
+  ]
+}

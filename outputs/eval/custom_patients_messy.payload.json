@@ -1,0 +1,49 @@
+{
+  "patients": [
+    {
+      "first_name": "Maximilian",
+      "last_name": "Mustermann",
+      "email": "max.mustermann@example.de",
+      "phone": "+49 89 123456",
+      "gender": "male",
+      "birthday": "15.05.1980",
+      "country_code": "de",
+      "address_1": "Hauptstraße",
+      "address_2": "45a",
+      "city": "München",
+      "postal_code": "80333",
+      "insurance_company": "Techniker Krankenkasse",
+      "main_physician": "Dr. med. Thomas Berger"
+    },
+    {
+      "first_name": "Laura",
+      "last_name": "Weber",
+      "email": "laura.weber78@web.de",
+      "phone": "+49 30 998877",
+      "gender": "female",
+      "birthday": "14.07.1978",
+      "country_code": "de",
+      "address_1": "Kurfürstendamm",
+      "address_2": "195",
+      "city": "Berlin",
+      "postal_code": "10707",
+      "insurance_company": "BARMER",
+      "main_physician": "Prof. Dr. med. Sabine Wolf"
+    },
+    {
+      "first_name": "Clara",
+      "last_name": "Zimmermann",
+      "email": "clara.z@dresden-mail.de",
+      "phone": "+49 351 778899",
+      "gender": "female",
+      "birthday": "03.04.1999",
+      "country_code": "de",
+      "address_1": "Marktplatz",
+      "address_2": "1",
+      "city": "Dresden",
+      "postal_code": "01067",
+      "insurance_company": "AOK PLUS",
+      "main_physician": "Dr. med. Julia Hartmann"
+    }
+  ]
+}

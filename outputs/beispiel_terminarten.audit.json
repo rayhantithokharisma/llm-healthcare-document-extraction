@@ -1,0 +1,54 @@
+{
+  "file_name": "beispiel_terminarten.xlsx",
+  "detected_entity": "appointment_categories",
+  "total_input_rows": 8,
+  "valid_records_count": 5,
+  "review_queue_count": 3,
+  "error_count": 0,
+  "unmapped_columns": [],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 8,
+      "raw_data": {
+        "Kürzel": "AKU",
+        "Bezeichnung": "Akutsprechstunde",
+        "Dauer": "10-20 min",
+        "Farbe": "rot",
+        "Online buchbar": "nein",
+        "Hinweis": "nur telefonische Vergabe"
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is given as a range ('10-20 min') and cannot be mapped to a single integer without ambiguity",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 10,
+      "raw_data": {
+        "Kürzel": "ES",
+        "Bezeichnung": "Erstgespräch Privatpatient",
+        "Dauer": "60",
+        "Farbe": "blau",
+        "Online buchbar": "nein",
+        "Hinweis": "nur Selbstzahler"
+      },
+      "category": "DUPLICATE_KEY",
+      "reason": "Duplicate external_code 'ES' already exists in this payload (Rule 5 violation)",
+      "attempted_repairs": []
+    },
+    {
+      "row_index": 11,
+      "raw_data": {
+        "Kürzel": "TEL",
+        "Bezeichnung": "",
+        "Dauer": "20",
+        "Farbe": "grau",
+        "Online buchbar": "ja",
+        "Hinweis": "Telefonsprechstunde Dr. B."
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Missing required category name",
+      "attempted_repairs": []
+    }
+  ]
+}

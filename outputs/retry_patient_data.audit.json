@@ -1,0 +1,11 @@
+{
+  "file_name": "retry_patient_data.csv",
+  "detected_entity": "patients",
+  "total_input_rows": 3,
+  "valid_records_count": 3,
+  "review_queue_count": 0,
+  "error_count": 0,
+  "unmapped_columns": [],
+  "is_accounted_for": true,
+  "review_items": []
+}

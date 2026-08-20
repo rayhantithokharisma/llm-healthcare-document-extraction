@@ -1,0 +1,6 @@
+Kuerzel,Bezeichnung,Dauer_Angabe,Farbe,Online_Buchung,Bemerkung
+DUR_STD,Große Untersuchung,2.5 Stunden,#336699,ja,Umfassende Diagnostik
+DUR_RANGE,Akutsprechstunde Flexibel,10-20 min,rot,nein,Je nach Andrang
+DUR_MIN_ERR,Kurzer Blick / Rezeptabholung,2 min,grau,ja,Nur am Tresen
+DUR_MAX_ERR,Ganztages-Schulung Diabetologie,9 Stunden,blau,nein,Tagesseminar
+DUR_HALF_H,Ernährungsberatung,1h 30min,gelb,ja,Mit Protokoll

@@ -1,0 +1,48 @@
+{
+  "patients": [
+    {
+      "first_name": "Oliver",
+      "last_name": "Taylor",
+      "email": "oliver.taylor@gmail.com",
+      "phone": "+49 30 9876543",
+      "gender": "male",
+      "birthday": "14.07.1982",
+      "country_code": "de",
+      "address_1": "Kurfürstendamm",
+      "address_2": "102",
+      "city": "Berlin",
+      "postal_code": "10711",
+      "insurance_company": "Techniker Krankenkasse",
+      "main_physician": "Dr. med. Julia Hartmann"
+    },
+    {
+      "first_name": "Sophie",
+      "last_name": "Dubois",
+      "email": "sophie.dubois@web.de",
+      "phone": "+49 211 445566",
+      "gender": "female",
+      "birthday": "23.11.1995",
+      "country_code": "de",
+      "address_1": "Königsallee",
+      "address_2": "15b",
+      "city": "Düsseldorf",
+      "postal_code": "40212",
+      "insurance_company": "BARMER",
+      "main_physician": "Prof. Dr. med. Sabine Wolf"
+    },
+    {
+      "first_name": "Liam",
+      "last_name": "Schmidt",
+      "email": "liam.schmidt@gmx.de",
+      "phone": "+49 89 123456",
+      "gender": "male",
+      "birthday": "05.03.1970",
+      "country_code": "de",
+      "address_1": "Marienplatz",
+      "address_2": "4",
+      "city": "München",
+      "postal_code": "80331",
+      "main_physician": "Dr. med. Thomas Berger"
+    }
+  ]
+}

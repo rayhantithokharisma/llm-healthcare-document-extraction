@@ -1,0 +1,92 @@
+{
+  "patients": [
+    {
+      "first_name": "Ursula",
+      "last_name": "Müller-Lüdenscheidt",
+      "email": "u.mueller48@web.de",
+      "phone": "+49 30 4455667",
+      "gender": "female",
+      "birthday": "12.03.1948",
+      "country_code": "de",
+      "address_1": "Höhenweg",
+      "address_2": "12",
+      "city": "Berlin",
+      "postal_code": "10115",
+      "insurance_company": "AOK Nordost",
+      "main_physician": "Dr. med. Julia Hartmann"
+    },
+    {
+      "first_name": "Hans-Jürgen",
+      "last_name": "Schäfer",
+      "email": "hj.schaefer@gmx.de",
+      "phone": "+49 171 2345678",
+      "gender": "male",
+      "birthday": "07.03.1962",
+      "country_code": "de",
+      "address_1": "Bahnhofstr.",
+      "address_2": "3a",
+      "city": "München",
+      "postal_code": "80331",
+      "main_physician": "Dr. med. Julia Hartmann"
+    },
+    {
+      "first_name": "Anna",
+      "last_name": "Schmidt",
+      "email": "anna.schmidt90@gmail.com",
+      "phone": "+49 177 5554433",
+      "gender": "female",
+      "birthday": "24.11.1990",
+      "country_code": "de",
+      "address_1": "Gartenweg",
+      "address_2": "8",
+      "city": "Köln",
+      "postal_code": "50667",
+      "insurance_company": "Techniker Krankenkasse",
+      "main_physician": "Prof. Dr. med. Sabine Wolf"
+    },
+    {
+      "first_name": "Marie-Luise",
+      "last_name": "von Hohenberg",
+      "email": "ml.hohenberg@web.de",
+      "phone": "+49 351 445566",
+      "gender": "female",
+      "birthday": "28.02.2001",
+      "country_code": "de",
+      "address_1": "Schloßgasse",
+      "address_2": "5",
+      "city": "Dresden",
+      "postal_code": "01067",
+      "insurance_company": "DAK-Gesundheit",
+      "main_physician": "Prof. Dr. med. Sabine Wolf"
+    },
+    {
+      "first_name": "Ahmet",
+      "last_name": "Yilmaz",
+      "email": "a.yilmaz@gmx.net",
+      "phone": "+49 69 775533",
+      "gender": "male",
+      "birthday": "05.04.1983",
+      "country_code": "de",
+      "address_1": "Hauptstraße",
+      "address_2": "120",
+      "city": "Frankfurt a.M.",
+      "postal_code": "60311",
+      "insurance_company": "AOK Hessen",
+      "main_physician": "Dr. med. Thomas Berger"
+    },
+    {
+      "first_name": "Petra",
+      "last_name": "Krüger",
+      "email": "petra.krueger@kielnet.de",
+      "phone": "+49 431 56789",
+      "gender": "female",
+      "birthday": "17.10.1969",
+      "country_code": "de",
+      "address_1": "Mühlenweg",
+      "address_2": "9",
+      "city": "Kiel",
+      "postal_code": "24103",
+      "main_physician": "Dr. med. Julia Hartmann"
+    }
+  ]
+}

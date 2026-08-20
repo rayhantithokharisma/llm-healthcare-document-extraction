@@ -1,0 +1,32 @@
+{
+  "file_name": "multilingual_patients.csv",
+  "detected_entity": "patients",
+  "total_input_rows": 4,
+  "valid_records_count": 3,
+  "review_queue_count": 1,
+  "error_count": 0,
+  "unmapped_columns": [],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 5,
+      "raw_data": {
+        "First Name": "Emma",
+        "Surname": "Watson",
+        "Gender": "Female",
+        "Date of Birth": "30.01.1988",
+        "Street": "Baker Street",
+        "House Number": "221b",
+        "City": "London",
+        "Postal Code": "NW1 6XE",
+        "Email Address": "emma.watson@uk-med.co.uk",
+        "Phone Number": "+44 20 7946 0912",
+        "Attending Physician": "Dr. Watson",
+        "Insurance Provider": "NHS"
+      },
+      "category": "UNKNOWN_PRACTITIONER",
+      "reason": "Practitioner / Behandler not identified in source data (Rule 15: do not pick one)",
+      "attempted_repairs": []
+    }
+  ]
+}

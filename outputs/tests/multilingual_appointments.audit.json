@@ -1,0 +1,26 @@
+{
+  "file_name": "multilingual_appointments.xlsx",
+  "detected_entity": "appointment_categories",
+  "total_input_rows": 5,
+  "valid_records_count": 4,
+  "review_queue_count": 1,
+  "error_count": 0,
+  "unmapped_columns": [],
+  "is_accounted_for": true,
+  "review_items": [
+    {
+      "row_index": 6,
+      "raw_data": {
+        "Appointment_Code": "AMBIG_DUR",
+        "Service_Name": "Emergency Walk-in Triage",
+        "Duration_Format": "TBD / variable",
+        "Color_Tag": "Yellow",
+        "Online_Booking_Enabled": "No",
+        "Internal_Notes": "Triaged at reception desk"
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is given as a range ('TBD / variable') and cannot be mapped to a single integer without ambiguity",
+      "attempted_repairs": []
+    }
+  ]
+}

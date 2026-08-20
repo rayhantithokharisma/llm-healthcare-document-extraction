@@ -1,0 +1,4 @@
+Patientenname,Anrede,Geburtsdatum_Raw,Strasse_und_Hausnummer,PLZ_Ort,Email,Telefon_Lokal,Behandelnder_Arzt,Versicherung_Status,Versicherung_Gueltig_Bis
+Maximilian Schulz,Herr,1987-11-20T08:30:00Z,Friedrichstraße 104b,10117 Berlin,max.schulz@tech-berlin.de,030 / 99887766,Hartmann,TK,2028-12-31
+Laura Müller,Frau,04/18/1991,Kurfürstendamm No. 25,10707 Berlin,laura.mueller91@gmx.de,0170 1234567,Prof. Dr. Wolf,BARMER,31.10.2027
+Dr. Felix von Berg,Herr,1979.05.12,Am Kaiserkai 56a,20457 Hamburg,felix.berg@hamburg-law.de,040-123456,Thomas Berger,privat,
