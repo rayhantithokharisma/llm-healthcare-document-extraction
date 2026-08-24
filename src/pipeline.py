@@ -1,6 +1,7 @@
 """End-to-end import pipeline orchestrator with domain-grounded validation and smart routing."""
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 from typing import Any, Optional
@@ -11,7 +12,7 @@ from src.config import MAX_SELF_REPAIR_RETRIES
 from src.ingest.loader import RawFileData, load_raw_file
 from src.models.patient import Patient, PatientPayload
 from src.models.appointment import AppointmentCategory, AppointmentCategoryPayload
-from src.models.report import ReviewItem, AuditReport, FileAnalysis
+from src.models.report import ReviewItem, AuditReport, FileAnalysis, RowStatusEntry
 from src.agent.classifier import analyze_and_classify_file
 from src.agent.extractor import (
     PatientCandidate,
@@ -119,6 +120,7 @@ class ImportPipeline:
                 unmapped_columns=analysis.unmapped_columns,
                 is_accounted_for=True,
                 review_items=review_items,
+                row_status=self._build_row_status([], review_items),
             )
 
         # 5. Save output artifacts
@@ -126,6 +128,7 @@ class ImportPipeline:
         stem = path.stem
         payload_file = self.output_dir / f"{stem}.payload.json"
         audit_file = self.output_dir / f"{stem}.audit.json"
+        row_status_file = self.output_dir / f"{stem}.row_status.csv"
 
         with open(payload_file, "w", encoding="utf-8") as f:
             json.dump(payload_dict, f, ensure_ascii=False, indent=2)
@@ -133,10 +136,34 @@ class ImportPipeline:
         with open(audit_file, "w", encoding="utf-8") as f:
             json.dump(audit_report.model_dump(), f, ensure_ascii=False, indent=2)
 
+        with open(row_status_file, "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["row_index", "status", "category", "reason"])
+            for entry in audit_report.row_status:
+                writer.writerow([entry.row_index, entry.status, entry.category, entry.reason])
+
         self.console.print(f"      [dim]• Payload JSON saved to: {payload_file}[/dim]")
-        self.console.print(f"      [dim]• Audit Report saved to: {audit_file}[/dim]\n")
+        self.console.print(f"      [dim]• Audit Report saved to: {audit_file}[/dim]")
+        self.console.print(f"      [dim]• Row Status CSV saved to: {row_status_file}[/dim]\n")
 
         return payload_dict, audit_report
+
+    @staticmethod
+    def _build_row_status(
+        valid_row_indices: list[int],
+        review_items: list[ReviewItem],
+    ) -> list[RowStatusEntry]:
+        """Assemble the full per-row VALID/REVIEW ledger backing the row-status CSV export."""
+        entries = [
+            RowStatusEntry(row_index=idx, status="VALID", category="VALID", reason="")
+            for idx in valid_row_indices
+        ]
+        entries.extend(
+            RowStatusEntry(row_index=r.row_index, status="REVIEW", category=r.category, reason=r.reason)
+            for r in review_items
+        )
+        entries.sort(key=lambda e: e.row_index)
+        return entries
 
     def _process_patients(
         self,
@@ -147,6 +174,7 @@ class ImportPipeline:
     ) -> tuple[dict[str, Any], AuditReport]:
         """Extract, validate, repair, and assemble patient payload."""
         valid_patients: list[Patient] = []
+        valid_row_indices: list[int] = []
         review_items: list[ReviewItem] = []
 
         # 3. Batch extraction with Instructor
@@ -285,6 +313,18 @@ class ImportPipeline:
                     cand.is_ambiguous = False
                     cand.ambiguity_reason = None
 
+            # insurance_company is optional: an unresolvable value must never gate the row
+            # for review. The LLM may have already nulled the field correctly per the
+            # prompt but still self-flagged ambiguity on top of that — clear the flag
+            # regardless of the field's current value, then null it if still non-canonical.
+            if cand.is_ambiguous and any(
+                kw in (cand.ambiguity_reason or "").lower() for kw in ("insurance", "kasse", "krankenkasse")
+            ):
+                cand.is_ambiguous = False
+                cand.ambiguity_reason = None
+            if cand.insurance_company and not is_valid_insurance_provider(cand.insurance_company):
+                cand.insurance_company = None
+
             # 5. Check explicitly flagged ambiguity
             if cand.is_ambiguous and cand.ambiguity_reason:
                 self.console.print(f"      [yellow]⚠ Row #{row_line_no} ({display_name}):[/yellow] [dim]AMBIGUOUS_DATA -> {cand.ambiguity_reason}[/dim]")
@@ -316,6 +356,7 @@ class ImportPipeline:
                 else:
                     self.console.print(f"      [green]✓ Row #{row_line_no} ({display_name}):[/green] [dim]VALID -> {patient.main_physician} ({patient.email})[/dim]")
                     valid_patients.append(patient)
+                    valid_row_indices.append(row_line_no)
             elif review_item is not None:
                 self.console.print(f"      [yellow]⚠ Row #{row_line_no} ({display_name}):[/yellow] [dim]{review_item.category} -> {review_item.reason}[/dim]")
                 review_items.append(review_item)
@@ -325,6 +366,8 @@ class ImportPipeline:
             payload_dict = payload.model_dump(exclude_none=True)
         else:
             payload_dict = {"patients": []}
+
+        row_status = self._build_row_status(valid_row_indices, review_items)
 
         audit_report = AuditReport(
             file_name=raw_file.file_path.name,
@@ -336,6 +379,7 @@ class ImportPipeline:
             unmapped_columns=analysis.unmapped_columns,
             is_accounted_for=(len(indexed_rows) == len(valid_patients) + len(review_items)),
             review_items=review_items,
+            row_status=row_status,
         )
 
         return payload_dict, audit_report
@@ -353,6 +397,15 @@ class ImportPipeline:
         for attempt in range(1, MAX_SELF_REPAIR_RETRIES + 1):
             errors = []
             patient_obj = None
+
+            # insurance_company is optional in the schema: an unresolvable value is
+            # dropped deterministically rather than blocking the row for review.
+            if current_cand.insurance_company and not is_valid_insurance_provider(current_cand.insurance_company):
+                if attempt == 1:
+                    self.console.print(
+                        f"        [dim]• insurance_company '{current_cand.insurance_company}' not in master list — clearing (optional field, no review needed)[/dim]"
+                    )
+                current_cand.insurance_company = None
 
             try:
                 cand_data = current_cand.model_dump(
@@ -412,6 +465,7 @@ class ImportPipeline:
     ) -> tuple[dict[str, Any], AuditReport]:
         """Extract, validate, repair, and assemble appointment category payload."""
         valid_categories: list[AppointmentCategory] = []
+        valid_row_indices: list[int] = []
         review_items: list[ReviewItem] = []
 
         # 3. Batch extraction with Instructor
@@ -512,6 +566,7 @@ class ImportPipeline:
                 else:
                     self.console.print(f"      [green]✓ Row #{row_line_no} ({display_name}):[/green] [dim]VALID -> {category_obj.external_code}: {category_obj.duration_minutes}min ({category_obj.color})[/dim]")
                     valid_categories.append(category_obj)
+                    valid_row_indices.append(row_line_no)
             elif review_item is not None:
                 self.console.print(f"      [yellow]⚠ Row #{row_line_no} ({display_name}):[/yellow] [dim]{review_item.category} -> {review_item.reason}[/dim]")
                 review_items.append(review_item)
@@ -521,6 +576,8 @@ class ImportPipeline:
             payload_dict = payload.model_dump(exclude_none=True)
         else:
             payload_dict = {"appointment_categories": []}
+
+        row_status = self._build_row_status(valid_row_indices, review_items)
 
         audit_report = AuditReport(
             file_name=raw_file.file_path.name,
@@ -532,6 +589,7 @@ class ImportPipeline:
             unmapped_columns=analysis.unmapped_columns,
             is_accounted_for=(len(indexed_rows) == len(valid_categories) + len(review_items)),
             review_items=review_items,
+            row_status=row_status,
         )
 
         return payload_dict, audit_report

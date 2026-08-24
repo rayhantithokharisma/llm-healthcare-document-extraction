@@ -16,20 +16,6 @@
       "main_physician": "Dr. med. Julia Hartmann"
     },
     {
-      "first_name": "Hans-Jürgen",
-      "last_name": "Schäfer",
-      "email": "hj.schaefer@gmx.de",
-      "phone": "+49 171 2345678",
-      "gender": "male",
-      "birthday": "07.03.1962",
-      "country_code": "de",
-      "address_1": "Bahnhofstr.",
-      "address_2": "3a",
-      "city": "München",
-      "postal_code": "80331",
-      "main_physician": "Dr. med. Julia Hartmann"
-    },
-    {
       "first_name": "Anna",
       "last_name": "Schmidt",
       "email": "anna.schmidt90@gmail.com",

@@ -89,8 +89,9 @@ def import_file_cmd(
 
     console.print(
         Panel(
-            f"[bold green]Output Payload saved to:[/bold green] {output_dir / (file_path.stem + '.payload.json')}\n"
-            f"[bold green]Audit Report saved to:[/bold green]   {output_dir / (file_path.stem + '.audit.json')}",
+            f"[bold green]Output Payload saved to:[/bold green]   {output_dir / (file_path.stem + '.payload.json')}\n"
+            f"[bold green]Audit Report saved to:[/bold green]     {output_dir / (file_path.stem + '.audit.json')}\n"
+            f"[bold green]Row Status CSV saved to:[/bold green]   {output_dir / (file_path.stem + '.row_status.csv')}",
             title="Artifacts Generated",
         )
     )

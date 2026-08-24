@@ -1,0 +1,6 @@
+PatNr;Anrede;Vorname;Nachname;Geburtsdatum;Strasse_Hausnr;PLZ_Ort;Telefon;Email;Krankenkasse;Behandelnder_Arzt
+P-101;Herr;Maximilian;Mustermann;15.05.1985;Gartenstraße 10;10115 Berlin;030 1234567;max.mustermann@berlin-tech.de;Techniker Krankenkasse;Dr. med. Julia Hartmann
+P-102;Frau;Erika;Musterfrau;22.09.1992;Hauptweg 4b;80331 München;089 9876543;erika.musterfrau@muc-law.de;Barmer GEK;Dr. med. Thomas Berger
+P-103;Herr;Johannes;Weber;04.11.1978;Kaiserstraße 12;50667 Köln;0221 4567890;johannes.weber@cologne-finance.com;Privat (Selbstzahler);Prof. Dr. med. Sabine Wolf
+P-104;Frau;Clara;Schumann;12.04.1989;Goethestraße 8;60311 Frankfurt;069 1122334;clara.schumann@frankfurt-art.org;BKK Fantasy Health AG;Miriam Fuchs
+P-105;Herr;Lukas;Bauer;30.08.1995;Schillerweg 15a;20095 Hamburg;040 5566778;lukas.bauer@hamburg-shipping.de;Nordlicht Ersatzkasse e.V.;Dr. med. Julia Hartmann

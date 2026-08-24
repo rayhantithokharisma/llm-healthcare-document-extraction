@@ -1,0 +1,8 @@
+row_index,status,category,reason
+2,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)"
+3,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)"
+4,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: email, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)"
+5,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)"
+6,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)"
+7,REVIEW,MULTI_PERSON_RECORD,"Row describes multiple persons (Rule 7: one row, one record)"
+8,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: email, gender, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)"

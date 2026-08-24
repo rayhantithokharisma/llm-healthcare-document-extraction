@@ -38,6 +38,46 @@ python -m src.cli import-file assignment-brief/fixtures/beispiel_patientenliste_
 Outputs generated in `outputs/`:
 - `<filename>.payload.json`: Schema-valid ClinicOS JSON payload.
 - `<filename>.audit.json`: Execution summary, accounting status, unmapped columns, and itemized review queue.
+- `<filename>.row_status.csv`: One row per input row — `row_index, status (VALID/REVIEW), category, reason`. Opens directly in Excel; this is the flat, row-accounting-friendly counterpart to the nested `audit.json`.
+
+---
+
+### 1b. Example Cases (Custom Fixtures)
+A representative sample from `tests/custom_fixtures/` — two patient cases, one non-clinical/unsupported case, and two appointment-category cases — each already covered by an assertion in [tests/test_pipeline_e2e.py](tests/test_pipeline_e2e.py):
+
+```bash
+# Patients — clean file, all 5 rows valid; exercises insurance resolution end-to-end:
+# an exact canonical name, an abbreviation ('Barmer GEK' -> 'BARMER'), an explicit
+# private/self-pay status, and two entirely fictional insurance names — none of
+# which block the row, since insurance_company is optional and an unresolvable
+# value is dropped deterministically rather than sent to review
+python -m src.cli import-file tests/custom_fixtures/perfect_patients_insurance_cases.csv --output-dir outputs/
+
+# Patients — multilingual EHR export (English headers/aliases); 3 of 4 rows valid,
+# 1 row correctly routed to review for an unresolvable doctor name ('Dr. Watson')
+python -m src.cli import-file tests/custom_fixtures/multilingual_patients.csv --output-dir outputs/
+
+# Neither schema — medical equipment inventory; classifier correctly detects
+# entity='unknown' and routes all rows to review as UNSUPPORTED_ENTITY_SCHEMA
+# rather than force-fitting them into patients/appointment_categories
+python -m src.cli import-file tests/custom_fixtures/medical_inventory.xlsx --output-dir outputs/
+
+# Appointment categories — multilingual export (English/French headers, color
+# names, compound durations like '1h 15m'); 4 of 5 rows valid, 1 correctly
+# routed to review for an ambiguous duration ('TBD / variable')
+python -m src.cli import-file tests/custom_fixtures/multilingual_appointments.xlsx --output-dir outputs/
+
+# Appointment categories — duration edge cases (ranges, <5min, >480min);
+# demonstrates the schema boundary and "don't guess a range" rules
+python -m src.cli import-file tests/custom_fixtures/edgecase_durations_appointments.csv --output-dir outputs/
+```
+
+Run just these five as an integration check without the full suite:
+```bash
+pytest tests/test_pipeline_e2e.py -k "perfect_patients_insurance_cases_csv or multilingual_patients_csv or unknown_medical_inventory_excel or multilingual_appointments_excel or edgecase_durations_appointments_csv" -v
+```
+
+**Insurance handling note:** `insurance_company` is optional in `patients.schema.json`. An unresolvable value (not an exact match to `import-spec/insurance-providers.json` and not a recognized abbreviation) is dropped deterministically rather than sent to the review queue — the row still becomes a valid patient record, just without an insurance company on file. This is checked against the canonical whitelist in code (`src/rules/insurance.py::is_valid_insurance_provider`), not left to the LLM's self-assessment alone.
 
 ---
 

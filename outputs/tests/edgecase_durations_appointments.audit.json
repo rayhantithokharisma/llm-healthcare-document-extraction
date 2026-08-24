@@ -56,5 +56,37 @@
         "Attempt 1 errors: Field 'duration_minutes': Input should be less than or equal to 480"
       ]
     }
+  ],
+  "row_status": [
+    {
+      "row_index": 2,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 3,
+      "status": "REVIEW",
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is given as a range ('10-20 min') and cannot be mapped to a single integer without ambiguity"
+    },
+    {
+      "row_index": 4,
+      "status": "REVIEW",
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is less than 5 minutes (2 min)"
+    },
+    {
+      "row_index": 5,
+      "status": "REVIEW",
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration exceeds maximum allowed value of 480 minutes"
+    },
+    {
+      "row_index": 6,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    }
   ]
 }

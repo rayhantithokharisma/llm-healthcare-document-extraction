@@ -76,5 +76,31 @@
       "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.",
       "attempted_repairs": []
     }
+  ],
+  "row_status": [
+    {
+      "row_index": 2,
+      "status": "REVIEW",
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'."
+    },
+    {
+      "row_index": 3,
+      "status": "REVIEW",
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'."
+    },
+    {
+      "row_index": 4,
+      "status": "REVIEW",
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'."
+    },
+    {
+      "row_index": 5,
+      "status": "REVIEW",
+      "category": "UNSUPPORTED_ENTITY_SCHEMA",
+      "reason": "File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'."
+    }
   ]
 }

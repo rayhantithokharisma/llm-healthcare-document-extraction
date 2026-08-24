@@ -28,15 +28,19 @@ The end-to-end pipeline is structured around clean interfaces, unifying file ing
    - Inspects the first 15 lines of raw rows to dynamically determine target entity (`patients` vs `appointment_categories`), table header offset, and unmapped metadata columns (Rule 8).
 3. **Structured Semantic Extractor (`src.agent.extractor`)**:
    - Ingests tabular rows in batches via Instructor (`Mode.MD_JSON`).
-   - Resolves German domain shorthand (`"TK"` $\rightarrow$ `"Techniker Krankenkasse"`), compound strings (`"Höhenweg 12"` $\rightarrow$ `"Höhenweg"`, `"12"`), and titles (`"Fr. Dr. Karin Lindemann"`).
-4. **Deterministic Validation & Master List Matching (`src.agent.rules`)**:
-   - Validates doctor names against `practitioners.json` and insurance providers against `insurance-providers.json`.
-   - Rejects non-existent calendar dates (`31.02.1955`, `29.02.2023`).
+   - Resolves the full canonical insurance list (all 15 providers, not just a handful of worked examples), German domain shorthand (`"TK"` $\rightarrow$ `"Techniker Krankenkasse"`), compound strings (`"Höhenweg 12"` $\rightarrow$ `"Höhenweg"`, `"12"`), and titles (`"Fr. Dr. Karin Lindemann"`).
+   - Practitioner matching combines a small set of known-alias rules with a general fallback (strip greeting/title, match by surname against whatever list is injected) so a practitioner added to `practitioners.json` later doesn't require a prompt edit.
+   - Date normalization distinguishes formats that convert unambiguously (ISO, single-digit shorthand, any slash-date where one part is >12) from genuinely ambiguous ones (`"03/07/1962"`, where both parts are ≤12 and either DD/MM or MM/DD reading is a valid calendar date) — the latter are flagged for review rather than silently guessed, since no deterministic check can catch a wrong-but-valid date.
+4. **Deterministic Validation & Master List Matching (`src.rules`)**:
+   - Validates doctor names against `practitioners.json`: exact match required, otherwise `UNKNOWN_PRACTITIONER` review.
+   - Validates insurance names against `insurance-providers.json`, but asymmetrically to practitioners: `insurance_company` is optional in the schema, so an unresolvable value is cleared to `null` deterministically rather than gating the row for review — this check runs both as an early ambiguity-clearing pass (in case the model self-flags an insurance name as ambiguous despite the "not an error" instruction) and as a backstop inside the repair loop.
+   - Rejects non-existent calendar dates (`31.02.1955`, `29.02.2023`) via real `datetime` parsing, and future birthdays.
    - Enforces cross-row uniqueness (`email` for patients, `external_code` for appointment categories).
 5. **Bounded Self-Repair Loop (`src.agent.repair`)**:
    - When Pydantic validation fails, the agent feeds the exact validation errors and raw row context back to the model for correction (bounded at max 3 retries).
 6. **Strict Row Accounting**:
    - Mathematical guarantee: $\text{Total Ingested Rows} = \text{Valid Payload Rows} + \text{Flagged Review Rows} + \text{Hard Error Rows}$.
+   - Every processed file emits three artifacts: `<file>.payload.json`, `<file>.audit.json`, and `<file>.row_status.csv` — a flat per-row ledger (`row_index, status, category, reason`) that opens directly in Excel, giving reviewers a spreadsheet-native view of the same accounting guarantee without parsing nested JSON.
 
 ---
 
@@ -90,10 +94,11 @@ Accuracy / Structured Quality (BFCL + IFEval)
 ## 5. Edge Case Handling & Ambiguity Surfacing
 
 The pipeline strictly enforces all business rules and surfaces ambiguities instead of guessing:
-- **Rule 1 (Calendar Validity)**: Rejects impossible calendar dates (e.g., `31.02.1955`) to the Review Queue.
+- **Rule 1 (Calendar Validity)**: Rejects impossible calendar dates (e.g., `31.02.1955`) to the Review Queue via real `datetime` parsing.
+- **Rule 1b (Ambiguous Date Formats)**: A slash-delimited date where both numeric parts are ≤12 (e.g. `03/07/1962`) has no way to determine which convention the source system used — DD/MM and MM/DD are both valid calendar dates. Rather than pick one silently, this is flagged `AMBIGUOUS_DATA` for review; only formats where the day/month split is unambiguous (ISO, or a slash-date where one part is >12) are converted automatically.
 - **Rule 2 & 5 (Identity & Uniqueness)**: Deduplicates patient emails and category codes via `PayloadUniquenessTracker`.
 - **Rule 3 & 4 (Deterministic Defaults)**: Prefixes local German phone numbers with `+49` and defaults country codes to `de`.
-- **Rule 6 (Doctor & Insurance Matching)**: Matches fuzzy doctor names against `practitioners.json` and insurance names against `insurance-providers.json`. Unmatched names are flagged as `UNKNOWN_PRACTITIONER` / `UNKNOWN_INSURANCE`.
+- **Rule 6 (Doctor & Insurance Matching — asymmetric by design)**: Both `main_physician` and `insurance_company` are matched against their respective master lists deterministically, but the outcomes differ because `main_physician` is *required* by the schema and `insurance_company` is *optional*. An unmatched doctor name is flagged `UNKNOWN_PRACTITIONER` and routed to review (Rule: never pick one). An unmatched insurance name — including one the model itself flags as uncertain — is cleared to `null` and the row proceeds as valid; there is no `UNKNOWN_INSURANCE` review category, since gating an otherwise-complete patient record on an optional field the schema doesn't require would be over-conservative.
 - **Rule 7 (One Row, One Record)**: Detects composite multi-person rows (e.g., `Kowalski, Piotr u. Magda`, `Eheleute Schmidt`) and flags them for human review as `MULTI_PERSON_RECORD`.
 - **Rule 8 (Unmapped Columns Capture)**: Records all source columns not present in the target schema (e.g., `Nr.`, `PatNr`, `Bemerkung`) in the audit log.
 
@@ -104,11 +109,11 @@ The pipeline strictly enforces all business rules and surfaces ambiguities inste
 The test harness (`pytest tests/` and `python -m src.cli eval`) executes against both the original assignment fixtures and custom-authored edge case files located under `tests/custom_fixtures/`:
 
 ### A. Official Assignment Fixtures (Outputs in `outputs/`)
-All generated payloads and audit logs for the original assignment fixtures are persisted in `outputs/`:
-1. **Patient Master Data (`assignment-brief/fixtures/beispiel_patientenstamm.csv`)**:
-   - `outputs/beispiel_patientenstamm.payload.json`: Schema-valid patient records with normalized dates (`DD.MM.YYYY`), split addresses, and mapped insurance companies (`"TK"` $\rightarrow$ `"Techniker Krankenkasse"`).
-   - `outputs/beispiel_patientenstamm.audit.json`: Audit accounting capturing flagged records (invalid date `31.02.1955`, multi-person `Eheleute Becker`, duplicate email).
-2. **Appointment Categories (`assignment-brief/fixtures/beispiel_terminarten.xlsx`)**:
+All generated payloads and audit logs for the original assignment fixtures are persisted in `outputs/`, each with a companion `<file>.row_status.csv`:
+1. **Patient Master Data (`assignment-brief/fixtures/beispiel_patientenstamm.csv`)** — 11 rows, 5 valid / 6 review:
+   - `outputs/beispiel_patientenstamm.payload.json`: Schema-valid patient records with normalized dates (`DD.MM.YYYY`), split addresses, and mapped insurance companies (`"AOK Nordost"` preserved as-is, private/self-pay statuses correctly dropped to `null`).
+   - `outputs/beispiel_patientenstamm.audit.json`: Audit accounting capturing flagged records — invalid calendar date `31.02.1955` (`INVALID_CALENDAR_DATE`), a genuinely ambiguous slash-date `03/07/1962` that cannot be resolved as DD/MM vs MM/DD without guessing (`AMBIGUOUS_DATA`), missing email/last name/gender across several rows (`MISSING_REQUIRED_FIELDS`), and a duplicate email across two distinct patients (`DUPLICATE_KEY`).
+2. **Appointment Categories (`assignment-brief/fixtures/beispiel_terminarten.xlsx`)** — 8 rows, 5 valid / 3 review:
    - `outputs/beispiel_terminarten.payload.json`: Schema-valid categories with normalized durations (minutes) and hex colors (`"grün"` $\rightarrow$ `"#008000"`).
    - `outputs/beispiel_terminarten.audit.json`: Audit accounting capturing duration ranges (`"10-20 min"`) and duplicate codes (`"ES"`).
 3. **Scanned Patient Document Image (`assignment-brief/fixtures/beispiel_patientenliste_scan.jpg`)**:
@@ -116,20 +121,25 @@ All generated payloads and audit logs for the original assignment fixtures are p
    - `outputs/beispiel_patientenliste_scan.audit.json`: Full review queue accounting for missing schema requirements and multi-person violations (`Kowalski, Piotr u. Magda`).
 
 ### B. Custom Authored Test Scenarios (`tests/custom_fixtures/`)
-To rigorously stress-test the pipeline beyond standard cases, we authored targeted test fixtures:
+The custom fixture set was deliberately curated down to five cases, each targeting a distinct piece of pipeline behavior not already covered by the official fixtures, rather than a large pile of overlapping scenarios:
+- **Insurance Resolution End-to-End (`tests/custom_fixtures/perfect_patients_insurance_cases.csv`)**:
+  - *Scenario*: 5 otherwise-clean patient rows whose insurance field spans every case the pipeline needs to handle: an exact canonical name, a common abbreviation (`"Barmer GEK"` $\rightarrow$ `"BARMER"`), an explicit private/self-pay status, and two entirely fictional insurance names that exist nowhere in `insurance-providers.json`.
+  - *Outcome*: All 5 rows land in the valid payload with 0 review items. The two fictional names are cleared to `null` rather than gating the row — `insurance_company` is optional in the schema, so an unresolvable value is a data-completeness question for the practice, not a reason to reject an otherwise-complete patient record.
 - **Non-Clinical / Unsupported Entity Handling (`tests/custom_fixtures/medical_inventory.xlsx`)**:
   - *Scenario*: Ingests a spreadsheet containing medical equipment, serial numbers, and consumable stock counts (unrelated to patients or appointments).
   - *Outcome*: The LLM classifier correctly detects entity as `unknown`, routing all 4 rows to the Review Queue with `UNSUPPORTED_ENTITY_SCHEMA` while maintaining 100% row accounting without attempting invalid schema coercion.
-- **Multilingual EHR Ingestion (`tests/custom_fixtures/multilingual_patients.csv` & `tests/custom_fixtures/multilingual_appointments.xlsx`)**:
-  - *Scenario*: Ingests international practice exports with English and French headers (`Nom du motif`, `Durée`, `Couleur`, `First Name`, `Street & Number`), international color terms (`"Navy Blue"` $\rightarrow$ `#000080`, `"Rouge"` $\rightarrow$ `#FF0000`), compound duration notation (`"1h 15m"` $\rightarrow$ 75 min), and cross-border doctor matching (`"Dr. Thomas Berger"` $\rightarrow$ `"Dr. med. Thomas Berger"`).
-  - *Outcome*: Demonstrates robust cross-lingual semantic normalization and schema conformance.
-- **Messy Preambles & Compound Columns (`tests/custom_fixtures/messy_patients.xlsx`)**:
-  - Ingests exports with multi-row metadata banners, footer noise, and combined `"Name, Vorname"` columns.
-- **Duplicate Codes & Boundary Edge Cases (`tests/custom_fixtures/duplicate_codes_appointments.xlsx`, `tests/custom_fixtures/edgecase_durations_appointments.csv`)**:
-  - Tests code collision detection, duration range flagging (`10-20 min`), and duration schema boundaries (<5 min, >480 min).
+- **Multilingual Patient Ingestion (`tests/custom_fixtures/multilingual_patients.csv`)**:
+  - *Scenario*: International EHR export with English headers, mixed doctor-name aliasing (`"Prof. Wolf"`, `"Dr. Berger"`), and one row naming a doctor (`"Dr. Watson"`) who isn't on the practice's practitioner list.
+  - *Outcome*: 3 of 4 rows valid with correctly resolved canonical physician names; the unresolvable doctor is routed to review as `UNKNOWN_PRACTITIONER` rather than guessed.
+- **Multilingual Appointment Categories (`tests/custom_fixtures/multilingual_appointments.xlsx`)**:
+  - *Scenario*: English and French headers/values (`Nom du motif`, `Durée`, `Couleur`), international color terms (`"Navy Blue"` $\rightarrow$ `#000080`, `"Rouge"` $\rightarrow$ `#FF0000`), and compound duration notation (`"1h 15m"` $\rightarrow$ 75 min).
+  - *Outcome*: 4 of 5 rows valid; 1 correctly routed to review for an ambiguous duration (`"TBD / variable"`) rather than guessed.
+- **Duration Edge Cases (`tests/custom_fixtures/edgecase_durations_appointments.csv`)**:
+  - *Scenario*: Duration ranges (`"10-20 min"`) and schema boundary violations (`"2 min"` below the 5-minute minimum, `"9 Stunden"` above the 480-minute maximum).
+  - *Outcome*: 2 of 5 rows valid; 3 correctly routed to review — the range is never resolved to a single guessed integer, and the boundary violations are caught by the schema's `ge`/`le` constraints.
 
 ### C. Live Evaluation Scorecard
-Execution output across all 14 benchmark test datasets verifying 100% schema conformance and 100% mathematical row accounting:
+`python -m src.cli eval` covers the two non-image official fixtures plus all five custom fixtures (7 files; the scanned image is processed separately via `import-file`, since the eval harness only globs `.csv`/`.xlsx`/`.tsv`). Latest run: 42 total rows, 24 valid / 18 review, **100% row-accounting rate** and **100% schema-conformance rate** across every file — see `outputs/eval/evaluation_report.json` for the full per-file breakdown.
 
 ![ClinicOS Evaluation Scorecard](image_support/eval_harness.png)
 

@@ -1,0 +1,5 @@
+row_index,status,category,reason
+2,VALID,VALID,
+3,VALID,VALID,
+4,VALID,VALID,
+5,REVIEW,UNKNOWN_PRACTITIONER,Practitioner / Behandler not identified in source data (Rule 15: do not pick one)

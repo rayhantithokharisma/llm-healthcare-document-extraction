@@ -2,8 +2,8 @@
   "file_name": "beispiel_patientenstamm.csv",
   "detected_entity": "patients",
   "total_input_rows": 11,
-  "valid_records_count": 6,
-  "review_queue_count": 5,
+  "valid_records_count": 5,
+  "review_queue_count": 6,
   "error_count": 0,
   "unmapped_columns": [
     "PatNr",
@@ -11,6 +11,28 @@
   ],
   "is_accounted_for": true,
   "review_items": [
+    {
+      "row_index": 3,
+      "raw_data": {
+        "PatNr": "10235",
+        "Anrede": "Herr",
+        "Vorname": "Hans-Jürgen",
+        "Name": "Schäfer",
+        "Geb-Datum": "03/07/1962",
+        "Strasse": "Bahnhofstr. 3a",
+        "PLZ": "80331 München",
+        "Ort": "",
+        "Telefon 1": "+49 171 2345678",
+        "Telefon 2": "hj.schaefer@gmx.de",
+        "eMail": "privat",
+        "Kasse/Privat": "Hartmann",
+        "Behandler": "",
+        "Bemerkung": ""
+      },
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Date '03/07/1962' is ambiguous between DD/MM and MM/DD conventions and cannot be resolved without guessing",
+      "attempted_repairs": []
+    },
     {
       "row_index": 5,
       "raw_data": {
@@ -120,6 +142,74 @@
       "category": "MISSING_REQUIRED_FIELDS",
       "reason": "Missing required fields: last_name, main_physician (doctor)",
       "attempted_repairs": []
+    }
+  ],
+  "row_status": [
+    {
+      "row_index": 2,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 3,
+      "status": "REVIEW",
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Date '03/07/1962' is ambiguous between DD/MM and MM/DD conventions and cannot be resolved without guessing"
+    },
+    {
+      "row_index": 4,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 5,
+      "status": "REVIEW",
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email"
+    },
+    {
+      "row_index": 6,
+      "status": "REVIEW",
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: gender, main_physician (doctor)"
+    },
+    {
+      "row_index": 7,
+      "status": "REVIEW",
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: email"
+    },
+    {
+      "row_index": 8,
+      "status": "REVIEW",
+      "category": "DUPLICATE_KEY",
+      "reason": "Duplicate email address 'u.mueller48@web.de' already exists in this payload (Rule 2 violation)"
+    },
+    {
+      "row_index": 9,
+      "status": "REVIEW",
+      "category": "MISSING_REQUIRED_FIELDS",
+      "reason": "Missing required fields: last_name, main_physician (doctor)"
+    },
+    {
+      "row_index": 10,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 11,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 13,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
     }
   ]
 }

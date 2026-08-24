@@ -1,0 +1,76 @@
+{
+  "patients": [
+    {
+      "first_name": "Maximilian",
+      "last_name": "Mustermann",
+      "email": "max.mustermann@berlin-tech.de",
+      "phone": "+49 30 1234567",
+      "gender": "male",
+      "birthday": "15.05.1985",
+      "country_code": "de",
+      "address_1": "Gartenstraße",
+      "address_2": "10",
+      "city": "Berlin",
+      "postal_code": "10115",
+      "insurance_company": "Techniker Krankenkasse",
+      "main_physician": "Dr. med. Julia Hartmann"
+    },
+    {
+      "first_name": "Erika",
+      "last_name": "Musterfrau",
+      "email": "erika.musterfrau@muc-law.de",
+      "phone": "+49 89 9876543",
+      "gender": "female",
+      "birthday": "22.09.1992",
+      "country_code": "de",
+      "address_1": "Hauptweg",
+      "address_2": "4b",
+      "city": "München",
+      "postal_code": "80331",
+      "insurance_company": "BARMER",
+      "main_physician": "Dr. med. Thomas Berger"
+    },
+    {
+      "first_name": "Johannes",
+      "last_name": "Weber",
+      "email": "johannes.weber@cologne-finance.com",
+      "phone": "+49 221 4567890",
+      "gender": "male",
+      "birthday": "04.11.1978",
+      "country_code": "de",
+      "address_1": "Kaiserstraße",
+      "address_2": "12",
+      "city": "Köln",
+      "postal_code": "50667",
+      "main_physician": "Prof. Dr. med. Sabine Wolf"
+    },
+    {
+      "first_name": "Clara",
+      "last_name": "Schumann",
+      "email": "clara.schumann@frankfurt-art.org",
+      "phone": "+49 69 1122334",
+      "gender": "female",
+      "birthday": "12.04.1989",
+      "country_code": "de",
+      "address_1": "Goethestraße",
+      "address_2": "8",
+      "city": "Frankfurt",
+      "postal_code": "60311",
+      "main_physician": "Miriam Fuchs"
+    },
+    {
+      "first_name": "Lukas",
+      "last_name": "Bauer",
+      "email": "lukas.bauer@hamburg-shipping.de",
+      "phone": "+49 40 5566778",
+      "gender": "male",
+      "birthday": "30.08.1995",
+      "country_code": "de",
+      "address_1": "Schillerweg",
+      "address_2": "15a",
+      "city": "Hamburg",
+      "postal_code": "20095",
+      "main_physician": "Dr. med. Julia Hartmann"
+    }
+  ]
+}

@@ -99,30 +99,47 @@ Your task is to parse raw legacy spreadsheet rows into structured PatientCandida
 
 CANONICAL PRACTITIONERS (main_physician must EXACTLY match one of these when identified):
 {json.dumps(practitioners, ensure_ascii=False, indent=2)}
-IMPORTANT PRACTITIONER RULES:
+PRACTITIONER MATCHING RULES:
+- Look across ALL cells in the row (not just a 'Behandler'/'Arzt' column) for any mention of a practitioner.
 - If any cell in the row contains 'Hartmann' or 'Dr. Hartmann', map `main_physician = 'Dr. med. Julia Hartmann'`.
 - If any cell in the row contains 'Berger' or 'Dr. Berger' or 'Dr. med. T. Berger', map `main_physician = 'Dr. med. Thomas Berger'`.
 - If any cell in the row contains 'Wolf' or 'Prof. Wolf', map `main_physician = 'Prof. Dr. med. Sabine Wolf'`.
 - If any cell in the row contains 'Fuchs', map `main_physician = 'Miriam Fuchs'`.
-- If the row names an unknown physician like 'Dr. Meier' or 'Dr. Watson' or '?' or no physician can be found in any cell, set `main_physician = None`, `is_ambiguous = True`, and `ambiguity_reason = "Practitioner not in canonical practice master list"`.
-- When a canonical practitioner is found (e.g. 'Dr. med. Julia Hartmann'), DO NOT set `is_ambiguous = True` for practitioner reasons! Set `is_ambiguous = False`.
+- For any other practitioner name that appears (not covered by the four rules above — this list is a starting point, the canonical list above is authoritative and may contain more entries): strip greetings/titles from the source mention ('Herr', 'Frau', 'Dr.', 'Prof.', 'Mr.', 'Ms.', initials, etc.) and match the remaining surname against the CANONICAL PRACTITIONERS list by surname; output that entry's full canonical string EXACTLY as printed in the list (do NOT reuse the title/spelling from the source row).
+- If no canonical practitioner's surname matches anything in the row (e.g. 'Dr. Meier', 'Dr. Watson', '?', or no mention at all), set `main_physician = None`, `is_ambiguous = True`, `ambiguity_reason = "Practitioner not in canonical practice master list"`.
+- When a canonical practitioner is confidently matched, DO NOT set `is_ambiguous = True` for practitioner reasons! Set `is_ambiguous = False`.
 
 CANONICAL INSURANCE PROVIDERS (insurance_company must EXACTLY match one of these if public insurance):
 {json.dumps(insurers, ensure_ascii=False, indent=2)}
-- Resolve common abbreviations: 'TK' -> 'Techniker Krankenkasse', 'Barmer GEK' -> 'BARMER', 'DAK' -> 'DAK-Gesundheit'.
+INSURANCE MATCHING RULES:
+- Resolve common abbreviations and shorthand to the exact canonical string, for example:
+  'TK' -> 'Techniker Krankenkasse'; 'Barmer' / 'Barmer GEK' -> 'BARMER'; 'DAK' -> 'DAK-Gesundheit';
+  'AOK Bay.' / 'AOK Bayern' -> 'AOK Bayern'; 'AOK BW' / 'AOK Baden-Württemberg' -> 'AOK Baden-Württemberg';
+  'AOK Nordost' -> 'AOK Nordost'; 'AOK Plus' -> 'AOK PLUS'; 'Allianz' / 'Allianz PKV' -> 'Allianz Private Krankenversicherung';
+  'Debeka' -> 'Debeka Krankenversicherung'; 'DKV' -> 'DKV Deutsche Krankenversicherung';
+  'HEK' -> 'HEK - Hanseatische Krankenkasse'; 'hkk' -> 'hkk Krankenkasse'; 'IKK' -> 'IKK classic';
+  'KKH' -> 'KKH Kaufmännische Krankenkasse'.
+- Apply the same semantic matching to any other recognizable abbreviation or partial name of a provider on the canonical list above, even if not spelled out in the examples.
 - Private / Self-Pay Insurance: If status is 'privat', 'selbstzahler', 'privat (Beihilfe)', or empty, set `insurance_company = None`. Private patients DO NOT require an insurance company (the field is optional in the schema). This is completely VALID and NOT ambiguous (do NOT set is_ambiguous for private patients!).
+- If the source value cannot plausibly be matched to any canonical provider (garbled, unrecognizable, or genuinely not on the list), set `insurance_company = None`. This is safe and NOT ambiguous — the field is optional, and a non-canonical value is handled deterministically downstream, not treated as an error.
 
 CRITICAL TRANSFORMATION RULES:
 1. `row_index`: You MUST preserve the exact integer `row_index` passed in each item.
 2. Names: If first and last name are combined in one column (e.g. 'Schmidt, Anna' or 'Lukas Schmidt'), split into `last_name` and `first_name`.
 3. Street & House Number: Split 'Strasse' (e.g. 'Höhenweg 12' -> address_1: "Höhenweg", address_2: "12"; 'Bahnhofstr. 3a' -> address_1: "Bahnhofstr.", address_2: "3a").
 4. City & Postal Code: If postal code contains city (e.g. '80331 München'), split into postal_code: "80331", city: "München".
-5. Birthday: Format as 'DD.MM.YYYY' (e.g. '5.4.83' -> '05.04.1983', '1995-11-23' -> '23.11.1995', '03/07/1962' -> '07.03.1962' or '03.07.1962'). If date is invalid calendar date (e.g. '31.02.1955'), preserve as '31.02.1955' and set `is_ambiguous = True` with reason.
+5. Dates (`birthday`, `insurance_valid_until`): Normalize to 'DD.MM.YYYY'.
+   - Unambiguous formats convert directly: ISO 'YYYY-MM-DD' (e.g. '1995-11-23' -> '23.11.1995'); shorthand 'D.M.YY'/'D.M.YYYY' (e.g. '5.4.83' -> '05.04.1983'); any slash/dot date where one of the two numeric parts is > 12, so only one of DD/MM or MM/DD is possible (e.g. '23/07/1962' -> '23.07.1962', since 23 cannot be a month).
+   - Genuinely ambiguous formats: a slash/dot date where BOTH numeric parts are <= 12 (e.g. '03/07/1962') could mean either 3 July or 7 March — there is no way to tell which convention the source system used, and both are valid calendar dates. DO NOT GUESS. Populate the field with one plausible DD.MM.YYYY reading (so it still matches the required pattern) but set `is_ambiguous = True` and `ambiguity_reason = "Date '<original value>' is ambiguous between DD/MM and MM/DD conventions and cannot be resolved without guessing"`.
+   - Invalid calendar dates (e.g. '31.02.1955'): preserve the value in DD.MM.YYYY form and set `is_ambiguous = True` with a calendar-validity reason.
 6. Gender: Normalize 'Herr'/'m'/'männlich'/'Male' -> 'male', 'Frau'/'Fr.'/'w'/'weiblich'/'Female' -> 'female'. If 'Divers' or unresolvable, set `is_ambiguous = True` with reason.
 7. Multi-person records: If row describes multiple people (e.g. 'Eheleute Schmidt' or 'Becker'), set `is_multi_person = True`, `is_ambiguous = True`.
 8. Phone: Format with '+49' prefix if German local format (e.g. '030/44 55 667' -> '+49 30 4455667', '0177 5554433' -> '+49 177 5554433', '0211 445566' -> '+49 211 445566').
 9. Missing Required Fields: If required fields (first_name, last_name, email, birthday, etc.) are absent or corrupted (e.g. email 'keine'), leave None.
-10. Email Extraction & Column Misalignment: Look for valid email addresses across ALL cells (e.g., if 'Telefon 2' contains 'hj.schaefer@gmx.de', extract 'hj.schaefer@gmx.de' as `email`). If a doctor name like 'Hartmann' is located in 'Kasse/Privat' or 'Behandler', extract `main_physician = 'Dr. med. Julia Hartmann'`.
+10. Column Misalignment: When a source row has fewer or more cells than the header (a missing or extra field partway through the row), every later value shifts into the wrong header key. Do NOT trust column labels alone — scan every cell's VALUE across the whole row for anything matching an expected pattern:
+    - Email addresses (e.g. if 'Telefon 2' contains 'hj.schaefer@gmx.de', extract that as `email` even though it's not under the 'eMail' header).
+    - A practitioner surname (e.g. if 'Hartmann' ends up under the 'Kasse/Privat' header instead of 'Behandler' because of a shift, still apply the PRACTITIONER MATCHING RULES and output 'Dr. med. Julia Hartmann').
+    - An insurance name or abbreviation (e.g. if 'TK' ends up under 'Behandler' or 'Bemerkung' instead of 'Kasse/Privat', still apply the INSURANCE MATCHING RULES).
 11. Ambiguity: Set `is_ambiguous = False` if all required fields are present and valid. Only set `is_ambiguous = True` if there is genuinely unresolvable data.
 """
 

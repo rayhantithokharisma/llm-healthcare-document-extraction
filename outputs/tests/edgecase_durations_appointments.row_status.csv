@@ -1,0 +1,6 @@
+row_index,status,category,reason
+2,VALID,VALID,
+3,REVIEW,AMBIGUOUS_DATA,Duration is given as a range ('10-20 min') and cannot be mapped to a single integer without ambiguity
+4,REVIEW,AMBIGUOUS_DATA,Duration is less than 5 minutes (2 min)
+5,REVIEW,AMBIGUOUS_DATA,Duration exceeds maximum allowed value of 480 minutes
+6,VALID,VALID,

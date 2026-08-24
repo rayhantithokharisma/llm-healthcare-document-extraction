@@ -1,13 +1,65 @@
 {
-  "total_files": 2,
-  "total_rows_processed": 9,
-  "total_valid_payload_records": 7,
-  "total_review_records": 2,
+  "total_files": 7,
+  "total_rows_processed": 42,
+  "total_valid_payload_records": 24,
+  "total_review_records": 18,
   "total_error_records": 0,
   "overall_accounting_rate_percent": 100.0,
   "schema_conformance_rate_percent": 100.0,
-  "average_processing_time_seconds": 15.73,
+  "average_processing_time_seconds": 21.79,
   "file_metrics": [
+    {
+      "file_name": "beispiel_patientenstamm.csv",
+      "entity_type": "patients",
+      "total_rows": 11,
+      "valid_rows": 5,
+      "review_rows": 6,
+      "error_rows": 0,
+      "is_accounted_for": true,
+      "schema_validity_passed": true,
+      "schema_error_message": null,
+      "unmapped_columns_count": 2,
+      "duration_seconds": 40.85
+    },
+    {
+      "file_name": "beispiel_terminarten.xlsx",
+      "entity_type": "appointment_categories",
+      "total_rows": 8,
+      "valid_rows": 5,
+      "review_rows": 3,
+      "error_rows": 0,
+      "is_accounted_for": true,
+      "schema_validity_passed": true,
+      "schema_error_message": null,
+      "unmapped_columns_count": 0,
+      "duration_seconds": 13.92
+    },
+    {
+      "file_name": "edgecase_durations_appointments.csv",
+      "entity_type": "appointment_categories",
+      "total_rows": 5,
+      "valid_rows": 2,
+      "review_rows": 3,
+      "error_rows": 0,
+      "is_accounted_for": true,
+      "schema_validity_passed": true,
+      "schema_error_message": null,
+      "unmapped_columns_count": 1,
+      "duration_seconds": 26.26
+    },
+    {
+      "file_name": "medical_inventory.xlsx",
+      "entity_type": "unknown",
+      "total_rows": 4,
+      "valid_rows": 0,
+      "review_rows": 4,
+      "error_rows": 0,
+      "is_accounted_for": true,
+      "schema_validity_passed": true,
+      "schema_error_message": null,
+      "unmapped_columns_count": 7,
+      "duration_seconds": 8.6
+    },
     {
       "file_name": "multilingual_appointments.xlsx",
       "entity_type": "appointment_categories",
@@ -18,8 +70,8 @@
       "is_accounted_for": true,
       "schema_validity_passed": true,
       "schema_error_message": null,
-      "unmapped_columns_count": 0,
-      "duration_seconds": 13.13
+      "unmapped_columns_count": 1,
+      "duration_seconds": 14.12
     },
     {
       "file_name": "multilingual_patients.csv",
@@ -32,7 +84,20 @@
       "schema_validity_passed": true,
       "schema_error_message": null,
       "unmapped_columns_count": 0,
-      "duration_seconds": 18.34
+      "duration_seconds": 15.62
+    },
+    {
+      "file_name": "perfect_patients_insurance_cases.csv",
+      "entity_type": "patients",
+      "total_rows": 5,
+      "valid_rows": 5,
+      "review_rows": 0,
+      "error_rows": 0,
+      "is_accounted_for": true,
+      "schema_validity_passed": true,
+      "schema_error_message": null,
+      "unmapped_columns_count": 3,
+      "duration_seconds": 33.18
     }
   ]
 }

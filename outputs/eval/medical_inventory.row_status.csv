@@ -1,0 +1,5 @@
+row_index,status,category,reason
+2,REVIEW,UNSUPPORTED_ENTITY_SCHEMA,File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.
+3,REVIEW,UNSUPPORTED_ENTITY_SCHEMA,File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.
+4,REVIEW,UNSUPPORTED_ENTITY_SCHEMA,File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.
+5,REVIEW,UNSUPPORTED_ENTITY_SCHEMA,File schema does not match ClinicOS targets ('patients' or 'appointment_categories'). Classified as 'unknown'.

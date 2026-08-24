@@ -1,0 +1,12 @@
+row_index,status,category,reason
+2,VALID,VALID,
+3,REVIEW,AMBIGUOUS_DATA,Date '03/07/1962' is ambiguous between DD/MM and MM/DD conventions and cannot be resolved without guessing
+4,VALID,VALID,
+5,REVIEW,MISSING_REQUIRED_FIELDS,Missing required fields: email
+6,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: gender, main_physician (doctor)"
+7,REVIEW,MISSING_REQUIRED_FIELDS,Missing required fields: email
+8,REVIEW,DUPLICATE_KEY,Duplicate email address 'u.mueller48@web.de' already exists in this payload (Rule 2 violation)
+9,REVIEW,MISSING_REQUIRED_FIELDS,"Missing required fields: last_name, main_physician (doctor)"
+10,VALID,VALID,
+11,VALID,VALID,
+13,VALID,VALID,

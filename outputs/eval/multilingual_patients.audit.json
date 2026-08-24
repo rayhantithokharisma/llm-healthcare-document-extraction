@@ -28,5 +28,31 @@
       "reason": "Practitioner / Behandler not identified in source data (Rule 15: do not pick one)",
       "attempted_repairs": []
     }
+  ],
+  "row_status": [
+    {
+      "row_index": 2,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 3,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 4,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 5,
+      "status": "REVIEW",
+      "category": "UNKNOWN_PRACTITIONER",
+      "reason": "Practitioner / Behandler not identified in source data (Rule 15: do not pick one)"
+    }
   ]
 }

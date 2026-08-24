@@ -1,6 +1,0 @@
-ID,Name,Geburtsdatum,Geschlecht,Adresse,PLZ_Ort,Telefon,Email,Versicherung,Behandler,Hinweis
-A1,Eheleute Thomas und Claudia Becker,12.05.1970,Herr/Frau,Lindenweg 4,20095 Hamburg,040 123456,familie.becker@web.de,TK,Dr. Hartmann,Gemeinsamer Datensatz
-A2,Alex Schneider,09.09.1990,Divers,Kaiserstr. 10,60311 Frankfurt,069 987654,alex.s@posteo.net,BARMER,Dr. Berger,Geschlecht Divers
-A3,Daniel König,15.08.2030,männlich,Bergstr. 18,80331 München,089 556677,daniel.k@gmx.de,AOK Bayern,Prof. Wolf,Geburtsdatum in Zukunft
-A4,Sabine Vogel,22.11.1983,weiblich,Schillerstr. 7,70173 Stuttgart,0151 98765432,sabine.vogel@stuttgart-online.de,DAK,Miriam Fuchs,
-A5,Tobias Jung,05.02.1975,Herr,Waldweg 22,50667 Köln,0221 445566,t.jung@netcologne.de,Techniker Krankenkasse,Dr. Julia Hartmann,Privatrezept erwünscht

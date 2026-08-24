@@ -50,5 +50,55 @@
       "reason": "Missing required category name",
       "attempted_repairs": []
     }
+  ],
+  "row_status": [
+    {
+      "row_index": 4,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 5,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 6,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 7,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 8,
+      "status": "REVIEW",
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Duration is given as a range ('10-20 min') and cannot be mapped to a single integer without ambiguity"
+    },
+    {
+      "row_index": 9,
+      "status": "VALID",
+      "category": "VALID",
+      "reason": ""
+    },
+    {
+      "row_index": 10,
+      "status": "REVIEW",
+      "category": "DUPLICATE_KEY",
+      "reason": "Duplicate external_code 'ES' already exists in this payload (Rule 5 violation)"
+    },
+    {
+      "row_index": 11,
+      "status": "REVIEW",
+      "category": "AMBIGUOUS_DATA",
+      "reason": "Missing required category name"
+    }
   ]
 }

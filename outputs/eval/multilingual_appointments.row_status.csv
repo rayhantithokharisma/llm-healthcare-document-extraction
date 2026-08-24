@@ -1,0 +1,6 @@
+row_index,status,category,reason
+2,VALID,VALID,
+3,VALID,VALID,
+4,VALID,VALID,
+5,VALID,VALID,
+6,REVIEW,AMBIGUOUS_DATA,Duration is given as a range ('TBD / variable') and cannot be mapped to a single integer without ambiguity

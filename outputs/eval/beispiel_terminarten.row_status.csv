@@ -1,0 +1,9 @@
+row_index,status,category,reason
+4,VALID,VALID,
+5,VALID,VALID,
+6,VALID,VALID,
+7,VALID,VALID,
+8,REVIEW,AMBIGUOUS_DATA,Duration is given as a range ('10-20 min') and cannot be mapped to a single integer without ambiguity
+9,VALID,VALID,
+10,REVIEW,DUPLICATE_KEY,Duplicate external_code 'ES' already exists in this payload (Rule 5 violation)
+11,REVIEW,AMBIGUOUS_DATA,Missing required category name

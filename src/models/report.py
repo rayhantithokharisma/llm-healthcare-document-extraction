@@ -23,6 +23,17 @@ class ReviewItem(BaseModel):
     )
 
 
+class RowStatusEntry(BaseModel):
+    """Per-row ledger entry: every input row ends up VALID or REVIEW, with a reason."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    row_index: int = Field(..., description="Source row index / line number in input file")
+    status: Literal["VALID", "REVIEW"] = Field(..., description="Final disposition of this row")
+    category: str = Field(..., description="'VALID' or the review category (e.g. 'UNKNOWN_PRACTITIONER')")
+    reason: str = Field(default="", description="Human-readable reason; empty for VALID rows")
+
+
 class FileAnalysis(BaseModel):
     """Result of file-level inspection and structural analysis by the LLM."""
 
@@ -91,6 +102,10 @@ class AuditReport(BaseModel):
     review_items: list[ReviewItem] = Field(
         default_factory=list,
         description="Itemized list of records flagged for review or with errors",
+    )
+    row_status: list[RowStatusEntry] = Field(
+        default_factory=list,
+        description="Full per-row ledger (VALID + REVIEW) backing the row-status CSV export",
     )
 
     def print_summary(self) -> str:

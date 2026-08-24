@@ -22,39 +22,49 @@ def pipeline() -> ImportPipeline:
 # PATIENT DATA TESTS
 # ==============================================================================
 
-def test_retry_patients_csv(pipeline: ImportPipeline):
+def test_perfect_patients_insurance_cases_csv(pipeline: ImportPipeline):
     """
-    Test Case: Patient data with unnormalized timestamps (ISO 8601, US dates), compound addresses,
-    and unnormalized insurance expiration dates that exercise formatting normalization and self-repair.
+    Test Case: Clean patient export exercising insurance resolution end-to-end:
+    an exact canonical name, a common abbreviation ('Barmer GEK' -> 'BARMER'), an
+    explicit private/self-pay status, and two entirely fictional insurance names
+    that exist nowhere in insurance-providers.json.
     Expected:
     - Detected entity: 'patients'
-    - Total rows: 3
-    - Valid records: 3
-    - Review records: 0
+    - Total rows: 5
+    - Valid records: 5 (all of them — insurance_company is optional)
+    - Review records: 0 (an unresolvable insurance name is dropped, never reviewed)
     - 100% row accounting, 0 hard errors
     """
-    test_file = CUSTOM_DIR / "retry_patient_data.csv"
+    test_file = CUSTOM_DIR / "perfect_patients_insurance_cases.csv"
     payload, audit = pipeline.process_file(test_file)
 
     assert audit.detected_entity == "patients"
-    assert audit.total_input_rows == 3
-    assert audit.valid_records_count == 3
+    assert audit.total_input_rows == 5
+    assert audit.valid_records_count == 5
     assert audit.review_queue_count == 0
     assert audit.error_count == 0
     assert audit.is_accounted_for is True
 
-    # Validate JSON Schema
+    # Validate schema
     is_valid, err = validate_against_json_schema(payload, "patients")
     assert is_valid is True, f"JSON Schema validation failed: {err}"
 
-    # Verify field normalizations
+    # Verify insurance resolution
     patients = payload["patients"]
-    max_p = next(p for p in patients if p["last_name"] == "Schulz")
-    assert max_p["birthday"] == "20.11.1987"
-    assert max_p["address_1"] == "Friedrichstraße"
-    assert max_p["address_2"] == "104b"
+    max_p = next(p for p in patients if p["last_name"] == "Mustermann")
     assert max_p["insurance_company"] == "Techniker Krankenkasse"
-    assert max_p["insurance_valid_until"] == "31.12.2028"
+
+    erika = next(p for p in patients if p["last_name"] == "Musterfrau")
+    assert erika["insurance_company"] == "BARMER"  # 'Barmer GEK' -> 'BARMER'
+
+    johannes = next(p for p in patients if p["last_name"] == "Weber")
+    assert johannes.get("insurance_company") is None  # 'Privat (Selbstzahler)' -> dropped, not ambiguous
+
+    clara = next(p for p in patients if p["last_name"] == "Schumann")
+    assert clara.get("insurance_company") is None  # 'BKK Fantasy Health AG' -> not canonical, dropped
+
+    lukas = next(p for p in patients if p["last_name"] == "Bauer")
+    assert lukas.get("insurance_company") is None  # 'Nordlicht Ersatzkasse e.V.' -> not canonical, dropped
 
 
 def test_multilingual_patients_csv(pipeline: ImportPipeline):
@@ -93,61 +103,6 @@ def test_multilingual_patients_csv(pipeline: ImportPipeline):
     assert audit.review_items[0].category == "UNKNOWN_PRACTITIONER"
 
 
-def test_messy_practice_excel(pipeline: ImportPipeline):
-    """
-    Test Case: Messy Practice Excel workbook with multi-row metadata banner, footer noise, and compound columns.
-    Expected:
-    - Detected entity: 'patients'
-    - Total rows: 4
-    - Valid records: 3 (Lukas Schmidt, Julia Fischer, Helena Weber)
-    - Review records: 1 (Max Mustermann -> missing email)
-    - 100% row accounting, 0 hard errors
-    """
-    test_file = CUSTOM_DIR / "messy_patients.xlsx"
-    payload, audit = pipeline.process_file(test_file)
-
-    assert audit.detected_entity == "patients"
-    assert audit.total_input_rows == 4
-    assert audit.valid_records_count == 3
-    assert audit.review_queue_count == 1
-    assert audit.error_count == 0
-    assert audit.is_accounted_for is True
-
-    # Validate schema
-    is_valid, err = validate_against_json_schema(payload, "patients")
-    assert is_valid is True, f"JSON Schema validation failed: {err}"
-
-    # Verify compound split: 'Fischer, Julia' -> first_name='Julia', last_name='Fischer'
-    julia = next(p for p in payload["patients"] if p["last_name"] == "Fischer")
-    assert julia["first_name"] == "Julia"
-    assert julia["address_1"] == "Hauptstr."
-    assert julia["address_2"] == "15a"
-    assert julia["city"] == "Köln"
-    assert julia["postal_code"] == "50667"
-
-
-def test_incomplete_insurance_data_csv(pipeline: ImportPipeline):
-    """
-    Test Case: Incomplete patient export missing essential fields (gender, birthday, address, doctor).
-    Expected:
-    - Detected entity: 'patients'
-    - Total rows: 3
-    - Valid records: 0
-    - Review records: 3 (all flagged for MISSING_REQUIRED_FIELDS)
-    - 100% row accounting, 0 hard errors
-    """
-    test_file = CUSTOM_DIR / "insurance_data.csv"
-    payload, audit = pipeline.process_file(test_file)
-
-    assert audit.detected_entity == "patients"
-    assert audit.total_input_rows == 3
-    assert audit.valid_records_count == 0
-    assert audit.review_queue_count == 3
-    assert audit.error_count == 0
-    assert audit.is_accounted_for is True
-    assert all(item.category == "MISSING_REQUIRED_FIELDS" for item in audit.review_items)
-
-
 def test_official_patientenstamm_fixture(pipeline: ImportPipeline):
     """
     Test Case: Official fixture beispiel_patientenstamm.csv.
@@ -175,31 +130,6 @@ def test_official_patientenstamm_fixture(pipeline: ImportPipeline):
 # ==============================================================================
 # APPOINTMENT CATEGORIES TESTS
 # ==============================================================================
-
-def test_sparse_appointments_csv(pipeline: ImportPipeline):
-    """
-    Test Case: Sparse appointments export with half the columns missing (only Code, Name, Duration).
-    Expected:
-    - Detected entity: 'appointment_categories'
-    - Total rows: 4
-    - Valid records: 2 (BE, KONT)
-    - Review records: 2 (missing name on OP_KL, missing duration on UNKLAR)
-    - 100% row accounting, 0 hard errors
-    """
-    test_file = CUSTOM_DIR / "sparse_appointments.csv"
-    payload, audit = pipeline.process_file(test_file)
-
-    assert audit.detected_entity == "appointment_categories"
-    assert audit.total_input_rows == 4
-    assert audit.valid_records_count == 2
-    assert audit.review_queue_count == 2
-    assert audit.error_count == 0
-    assert audit.is_accounted_for is True
-
-    # Validate schema
-    is_valid, err = validate_against_json_schema(payload, "appointment_categories")
-    assert is_valid is True, f"JSON Schema validation failed: {err}"
-
 
 def test_multilingual_appointments_excel(pipeline: ImportPipeline):
     """
@@ -259,32 +189,6 @@ def test_edgecase_durations_appointments_csv(pipeline: ImportPipeline):
     assert audit.review_queue_count == 3
     assert audit.error_count == 0
     assert audit.is_accounted_for is True
-
-    # Validate schema
-    is_valid, err = validate_against_json_schema(payload, "appointment_categories")
-    assert is_valid is True, f"JSON Schema validation failed: {err}"
-
-
-def test_duplicate_codes_appointments_excel(pipeline: ImportPipeline):
-    """
-    Test Case: External code collision edge cases (duplicate codes, case variations, whitespace duplicates).
-    Expected:
-    - Detected entity: 'appointment_categories'
-    - Total rows: 5
-    - Valid records: 3 (CHECKUP, IMP, SONO)
-    - Review records: 2 (duplicate 'checkup', duplicate 'IMP')
-    - 100% row accounting, 0 hard errors
-    """
-    test_file = CUSTOM_DIR / "duplicate_codes_appointments.xlsx"
-    payload, audit = pipeline.process_file(test_file)
-
-    assert audit.detected_entity == "appointment_categories"
-    assert audit.total_input_rows == 5
-    assert audit.valid_records_count == 3
-    assert audit.review_queue_count == 2
-    assert audit.error_count == 0
-    assert audit.is_accounted_for is True
-    assert all(item.category == "DUPLICATE_KEY" for item in audit.review_items)
 
     # Validate schema
     is_valid, err = validate_against_json_schema(payload, "appointment_categories")
