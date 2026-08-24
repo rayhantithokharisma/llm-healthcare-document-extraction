@@ -65,7 +65,7 @@
         "Hinweis": "Geburtsdatum in Zukunft"
       },
       "category": "INVALID_CALENDAR_DATE",
-      "reason": "Birthday '15.08.2030' is not in the past (must be strictly before today 18.08.2026)",
+      "reason": "Birthday '15.08.2030' is not in the past (must be strictly before today 23.08.2026)",
       "attempted_repairs": []
     }
   ]

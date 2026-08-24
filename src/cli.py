@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 import json
 from pathlib import Path
+from typing import Optional
 import typer
 from rich.console import Console
 from rich.table import Table
@@ -115,6 +116,12 @@ def eval_cmd(
         "-o",
         help="Path to store evaluation results",
     ),
+    filter_pattern: Optional[str] = typer.Option(
+        None,
+        "--filter",
+        "-k",
+        help="Filter fixtures matching substring or filename (e.g. 'medical_inventory', 'multilingual')",
+    ),
 ) -> None:
     """Run evaluation harness across all standard and custom fixtures and generate metrics."""
     from src.eval.harness import run_evaluation_suite
@@ -124,8 +131,10 @@ def eval_cmd(
         fixtures_dir=fixtures_dir,
         custom_dir=custom_dir,
         output_dir=output_dir,
+        filter_pattern=filter_pattern,
         console=console,
     )
+
 
 
 if __name__ == "__main__":

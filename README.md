@@ -92,6 +92,8 @@ clinicos-assignment/
 │   ├── benchmark.py
 │   ├── pdf_generator.py
 │   └── model_benchmark_report.pdf
+├── notebooks/                     # Interactive exploration & walkthrough notebooks
+│   └── pipeline_walkthrough.ipynb
 ├── tests/                         # Test suite & 12 custom edge-case fixtures
 │   ├── custom_fixtures/
 │   ├── test_loader.py
@@ -110,4 +112,9 @@ clinicos-assignment/
 
 ## In-Depth Documentation
 For detailed architectural diagrams, framework and model selection rationale, trade-offs, and future roadmaps, see [docs/DESIGN_WRITELOG.md](docs/DESIGN_WRITELOG.md).
+
+
+## (After Submission Push)
+- modify src/cli.py & src/eval/harness.py
+
 

@@ -53,6 +53,7 @@ def run_evaluation_suite(
     fixtures_dir: Path | str,
     custom_dir: Path | str,
     output_dir: Path | str,
+    filter_pattern: Optional[str] = None,
     console: Optional[Console] = None,
 ) -> EvaluationSummary:
     """Run full evaluation suite across provided fixtures and candidate-authored test cases."""
@@ -74,7 +75,12 @@ def run_evaluation_suite(
         for ext in ("*.csv", "*.xlsx", "*.tsv"):
             test_files.extend(custom_path.glob(ext))
 
+    if filter_pattern:
+        pattern_lower = filter_pattern.strip().lower()
+        test_files = [f for f in test_files if pattern_lower in f.name.lower()]
+
     test_files = sorted(test_files, key=lambda p: p.name)
+
 
     if not test_files:
         console.print(f"[bold red]No test files found in {fixtures_path} or {custom_path}[/bold red]")

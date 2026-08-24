@@ -69,3 +69,7 @@ Thumbs.db
 *.pth
 *.bin
 *.safetensors
+
+
+#notebooks
+notebooks/
