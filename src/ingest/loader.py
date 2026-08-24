@@ -141,9 +141,13 @@ def load_excel(file_path: Path) -> RawFileData:
     )
 
 
-def crop_table_with_deepdoctection(file_path: Path) -> tuple[str, Optional[tuple[int, int, int, int]]]:
+def crop_table_with_deepdoctection(
+    file_path: Path,
+    output_dir: Optional[Path | str] = None,
+) -> tuple[str, Optional[tuple[int, int, int, int]]]:
     """
     Detect and crop table region using deepdoctection or Pillow bounding box analysis.
+    Optionally saves the cropped table JPEG to output_dir for visual inspection.
     Returns (base64_jpeg_string, bbox_tuple).
     """
     from PIL import Image
@@ -188,6 +192,16 @@ def crop_table_with_deepdoctection(file_path: Path) -> tuple[str, Optional[tuple
         pad_y = int(height * 0.01)
         cropped_img = orig_image.crop((pad_x, pad_y, width - pad_x, height - pad_y))
 
+    # Save cropped image artifact to output directory if specified
+    if output_dir:
+        out_p = Path(output_dir).resolve()
+        out_p.mkdir(parents=True, exist_ok=True)
+        crop_save_path = out_p / f"{file_path.stem}_cropped_table.jpg"
+        try:
+            cropped_img.save(crop_save_path, format="JPEG", quality=95)
+        except Exception:
+            pass
+
     # 3. Base64 encode cropped JPEG
     buf = io.BytesIO()
     cropped_img.save(buf, format="JPEG", quality=95)
@@ -196,7 +210,11 @@ def crop_table_with_deepdoctection(file_path: Path) -> tuple[str, Optional[tuple
     return b64_str, table_bbox
 
 
-def load_image(file_path: Path, vision_model: Optional[str] = None) -> RawFileData:
+def load_image(
+    file_path: Path,
+    output_dir: Optional[Path | str] = None,
+    vision_model: Optional[str] = None,
+) -> RawFileData:
     """
     Load a scanned document or spreadsheet image (JPG, PNG) using deepdoctection table cropping
     and an open-weight Vision-Language Model (Qwen2.5-VL) to extract raw tabular rows.
@@ -218,8 +236,9 @@ def load_image(file_path: Path, vision_model: Optional[str] = None) -> RawFileDa
             "OPEN_ROUTER_API_KEY is not set. A vision-capable API key is required to transcribe image scans."
         )
 
-    # 1. Crop table region using deepdoctection / Pillow
-    b64_image, bbox = crop_table_with_deepdoctection(file_path)
+    # 1. Crop table region using deepdoctection / Pillow and persist cropped image
+    b64_image, bbox = crop_table_with_deepdoctection(file_path, output_dir=output_dir)
+
 
     # 2. Transcribe table via VLM
     client = OpenAI(
@@ -295,7 +314,10 @@ def load_image(file_path: Path, vision_model: Optional[str] = None) -> RawFileDa
     )
 
 
-def load_raw_file(file_path: Path | str) -> RawFileData:
+def load_raw_file(
+    file_path: Path | str,
+    output_dir: Optional[Path | str] = None,
+) -> RawFileData:
     """Universal loader entrypoint for CSV, Excel, and Image files."""
     path = Path(file_path).resolve()
     if not path.exists():
@@ -307,11 +329,12 @@ def load_raw_file(file_path: Path | str) -> RawFileData:
     elif suffix in (".csv", ".tsv", ".txt"):
         return load_csv(path)
     elif suffix in (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff"):
-        return load_image(path)
+        return load_image(path, output_dir=output_dir)
     else:
         # Try CSV by default
         try:
             return load_csv(path)
         except Exception:
             return load_excel(path)
+
 

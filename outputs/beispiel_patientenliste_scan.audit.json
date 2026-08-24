@@ -40,10 +40,10 @@
       "row_index": 4,
       "raw_data": {
         "Nr.": "033",
-        "Name, Vorname": "Lindemann, Fr. Dr.\nKarin",
+        "Name, Vorname": "Lindemann, Fr. Dr. Karin",
         "geb.": "07.11.1958",
         "Telefon": "-",
-        "Versichert bei": "Privat\n(Allianz)"
+        "Versichert bei": "Privat (Allianz)"
       },
       "category": "MISSING_REQUIRED_FIELDS",
       "reason": "Missing required fields: email, address_1 (street), address_2 (house number), city, postal_code, main_physician (doctor)",
@@ -79,7 +79,7 @@
       "row_index": 7,
       "raw_data": {
         "Nr.": "036",
-        "Name, Vorname": "Kowalski, Piotr u.\nMagda",
+        "Name, Vorname": "Kowalski, Piotr u. Magda",
         "geb.": "-",
         "Telefon": "0157 998 776 65",
         "Versichert bei": "AOK / DAK"
@@ -92,9 +92,9 @@
       "row_index": 8,
       "raw_data": {
         "Nr.": "037",
-        "Name, Vorname": "Neumann-Petersen,\nKai",
-        "geb.": "11.03.2019\n(Kind)",
-        "Telefon": "Mutter: 0163\n2211889",
+        "Name, Vorname": "Neumann-Petersen, Kai",
+        "geb.": "11.03.2019 (Kind)",
+        "Telefon": "Mutter: 0163 2211889",
         "Versichert bei": "familienvers."
       },
       "category": "MISSING_REQUIRED_FIELDS",

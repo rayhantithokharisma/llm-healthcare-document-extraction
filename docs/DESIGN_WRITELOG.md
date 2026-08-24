@@ -138,11 +138,6 @@ The custom fixture set was deliberately curated down to five cases, each targeti
   - *Scenario*: Duration ranges (`"10-20 min"`) and schema boundary violations (`"2 min"` below the 5-minute minimum, `"9 Stunden"` above the 480-minute maximum).
   - *Outcome*: 2 of 5 rows valid; 3 correctly routed to review — the range is never resolved to a single guessed integer, and the boundary violations are caught by the schema's `ge`/`le` constraints.
 
-### C. Live Evaluation Scorecard
-`python -m src.cli eval` covers the two non-image official fixtures plus all five custom fixtures (7 files; the scanned image is processed separately via `import-file`, since the eval harness only globs `.csv`/`.xlsx`/`.tsv`). Latest run: 42 total rows, 24 valid / 18 review, **100% row-accounting rate** and **100% schema-conformance rate** across every file — see `outputs/eval/evaluation_report.json` for the full per-file breakdown.
-
-![ClinicOS Evaluation Scorecard](image_support/eval_harness.png)
-
 ---
 
 ## 7. What We Would Build Next (Future Roadmap)

@@ -43,7 +43,7 @@ class ImportPipeline:
 
         # 1. Ingestion and file loading
         self.console.print(f"[bold cyan][1/5][/bold cyan] [white]Loading & decoding file...[/white]")
-        raw_file = load_raw_file(path)
+        raw_file = load_raw_file(path, output_dir=self.output_dir)
         delim_info = f", Delimiter: '{raw_file.delimiter}'" if raw_file.delimiter else ""
         self.console.print(
             f"      [dim]• Ingested {len(raw_file.raw_rows)} total rows (Encoding: {raw_file.encoding or 'default'}{delim_info})[/dim]"
