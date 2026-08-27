@@ -88,7 +88,7 @@ python -m src.cli eval
 ```
 
 > [!WARNING]
-> Running the evaluation harness (`python -m src.cli eval`) processes all 12 official and custom test fixtures sequentially through the full LLM extraction and validation pipeline, taking approximately **8 to 10 minutes** to complete depending on API network latency.
+> Running the evaluation harness (`python -m src.cli eval`) processes all 7 official and custom test fixtures sequentially through the full LLM extraction and validation pipeline, taking approximately **8 to 10 minutes** to complete depending on API network latency.
 
 
 ---
