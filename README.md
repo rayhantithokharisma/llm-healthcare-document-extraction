@@ -156,5 +156,6 @@ For detailed architectural diagrams, framework and model selection rationale, tr
 
 ## (After Submission Push)
 - modify src/cli.py & src/eval/harness.py
+- trim test cases
 
 

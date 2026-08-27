@@ -74,3 +74,5 @@ Thumbs.db
 #notebooks
 notebooks/
 outputs/debug/
+docs/INTERVIEW_DEFENSE.md
+tests/debug_repair_gap.py

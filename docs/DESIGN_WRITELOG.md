@@ -150,8 +150,10 @@ The custom fixture set was deliberately curated down to five cases, each targeti
    - For every extracted field (name, DOB, street, doctor), enforce that the LLM extraction candidate returns an exact verbatim substring citation (`quote_grounding: "Geb: 02.05.39"`). The deterministic rules engine verifies substring containment against `raw_rows` before accepting the record, mathematically preventing hallucinated values.
 4. **Interactive Human-in-the-Loop (HITL) Webhook / UI**:
    - Provide a lightweight web interface for clinic staff to resolve flagged review items (e.g., assigning a new doctor from a dropdown or splitting multi-person rows) with 1-click re-validation.
-5. **Dynamic Few-Shot Learning Vector Store**:
-   - Index approved human corrections into a local vector store (e.g., Chroma / Qdrant) to dynamically retrieve practice-specific abbreviations and mapping precedents in future imports.
+5. **Broader Test Coverage**:
+   - Multi-person rows, date ambiguity under internally-consistent formats, >12-row files (multi-batch realignment), sparse/mostly-empty CSV and Excel exports.
+6. **Second Chance Before Review**:
+   - Too many rows land in review on the first miss. Give each row one more independent extraction call — row-level, not batch-level — before conceding, separate from the existing schema self-repair loop.
 
 
 
